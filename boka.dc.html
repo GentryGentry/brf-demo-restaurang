@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; -webkit-font-smoothing: antialiased; }
+    a { color: #E8D5B0; }
+    a:hover { color: #F5F0E8; }
+    ::placeholder { color: rgba(245,240,232,0.4); }
+  </style>
+</helmet>
+<div ref="{{ rootRef }}" style="--bg:#1A1A18;--surface:#2A2A26;--primary:#8B3A2A;--primary-h:#A3452F;--accent:#E8D5B0;--text:#F5F0E8;--text-muted:rgba(245,240,232,0.72);--border:rgba(232,213,176,0.16);background:var(--bg);color:var(--text);font-family:'Lato',sans-serif;min-height:100vh;overflow-x:hidden;">
+  <dc-import name="Nav" active="boka" hint-size="100%,76px"></dc-import>
+
+  <section style="padding:100px 6% 40px;text-align:center;">
+    <p style="letter-spacing:3px;text-transform:uppercase;font-size:13px;color:var(--accent);margin:0 0 16px;">Bokning</p>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,56px);margin:0 0 16px;font-weight:700;">Boka bord</h1>
+    <p style="color:var(--text-muted);font-size:16px;max-width:520px;margin:0 auto;">Fyll i formuläret nedan — vi bekräftar din bokning via e-post inom 24 timmar.</p>
+  </section>
+
+  <section style="max-width:820px;margin:0 auto;padding:30px 6% 120px;">
+    <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:600px;margin:0 auto;text-align:center;background:var(--surface);border:1px solid var(--border);padding:56px 40px;border-radius:2px;">
+        <p style="font-family:'Playfair Display',serif;font-size:28px;color:var(--accent);margin:0 0 16px;">Tack, {{ formValues.name }}!</p>
+        <p style="color:var(--text-muted);line-height:1.7;margin:0 0 8px;">Din bokningsförfrågan för {{ formValues.guests }} gäster den {{ formValues.date }} kl. {{ formValues.time }} är mottagen.</p>
+        <p style="color:var(--text-muted);line-height:1.7;margin:0 0 32px;">Vi bekräftar via e-post inom 24 timmar.</p>
+        <button onClick="{{ resetForm }}" style="background:var(--primary);color:var(--text);border:none;padding:15px 32px;font-weight:700;font-size:15px;border-radius:2px;cursor:pointer;font-family:'Lato',sans-serif;transition:all .3s ease;" style-hover="background:var(--primary-h);transform:translateY(-2px);">Boka en till gång</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ handleSubmit }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;">
+        <div>
+          <label style="display:block;font-size:13px;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:8px;">Namn</label>
+          <input type="text" value="{{ formValues.name }}" onChange="{{ setName }}" placeholder="Förnamn Efternamn" style="width:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Lato',sans-serif;font-size:15px;border-radius:2px;" style-focus="border-color:var(--accent);outline:none;" />
+          <sc-if value="{{ errors.name }}"><p style="color:#d98a73;font-size:13px;margin:8px 0 0;">{{ errors.name }}</p></sc-if>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:8px;">E-post</label>
+          <input type="email" value="{{ formValues.email }}" onChange="{{ setEmail }}" placeholder="namn@example.se" style="width:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Lato',sans-serif;font-size:15px;border-radius:2px;" style-focus="border-color:var(--accent);outline:none;" />
+          <sc-if value="{{ errors.email }}"><p style="color:#d98a73;font-size:13px;margin:8px 0 0;">{{ errors.email }}</p></sc-if>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:8px;">Telefon</label>
+          <input type="tel" value="{{ formValues.phone }}" onChange="{{ setPhone }}" placeholder="070-123 45 67" style="width:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Lato',sans-serif;font-size:15px;border-radius:2px;" style-focus="border-color:var(--accent);outline:none;" />
+          <sc-if value="{{ errors.phone }}"><p style="color:#d98a73;font-size:13px;margin:8px 0 0;">{{ errors.phone }}</p></sc-if>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:8px;">Datum</label>
+          <input type="date" value="{{ formValues.date }}" onChange="{{ setDate }}" min="{{ minDate }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Lato',sans-serif;font-size:15px;border-radius:2px;" style-focus="border-color:var(--accent);outline:none;" />
+          <sc-if value="{{ errors.date }}"><p style="color:#d98a73;font-size:13px;margin:8px 0 0;">{{ errors.date }}</p></sc-if>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:8px;">Tid</label>
+          <select value="{{ formValues.time }}" onChange="{{ setTime }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Lato',sans-serif;font-size:15px;border-radius:2px;" style-focus="border-color:var(--accent);outline:none;">
+            <option value="">Välj tid</option>
+            <sc-for list="{{ timeSlots }}" as="slot" hint-placeholder-count="10">
+              <option value="{{ slot }}">{{ slot }}</option>
+            </sc-for>
+          </select>
+          <sc-if value="{{ errors.time }}"><p style="color:#d98a73;font-size:13px;margin:8px 0 0;">{{ errors.time }}</p></sc-if>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:8px;">Antal gäster</label>
+          <select value="{{ formValues.guests }}" onChange="{{ setGuests }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Lato',sans-serif;font-size:15px;border-radius:2px;" style-focus="border-color:var(--accent);outline:none;">
+            <sc-for list="{{ guestOptions }}" as="g" hint-placeholder-count="8">
+              <option value="{{ g }}">{{ g }}</option>
+            </sc-for>
+          </select>
+          <sc-if value="{{ errors.guests }}"><p style="color:#d98a73;font-size:13px;margin:8px 0 0;">{{ errors.guests }}</p></sc-if>
+        </div>
+        <div style="grid-column:1 / -1;">
+          <label style="display:block;font-size:13px;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:8px;">Meddelande (valfritt)</label>
+          <textarea value="{{ formValues.message }}" onChange="{{ setMessage }}" placeholder="Allergier, önskemål om bord, jubileum..." rows="4" style="width:100%;box-sizing:border-box;padding:14px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Lato',sans-serif;font-size:15px;border-radius:2px;resize:vertical;" style-focus="border-color:var(--accent);outline:none;"></textarea>
+        </div>
+        <div style="grid-column:1 / -1;">
+          <button type="submit" style="width:100%;background:var(--primary);color:var(--text);border:none;padding:16px 32px;font-weight:700;font-size:16px;border-radius:2px;cursor:pointer;font-family:'Lato',sans-serif;transition:all .3s ease;" style-hover="background:var(--primary-h);transform:translateY(-2px);">Skicka bokningsförfrågan</button>
+        </div>
+      </form>
+    </sc-if>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,340px"></dc-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      formValues: { name: '', email: '', phone: '', date: '', time: '', guests: '2', message: '' },
+      errors: {},
+      submitted: false,
+      minDate: '',
+    };
+    this.rootRef = React.createRef();
+    this.handleSubmit = this.handleSubmit.bind(this);
+    this.resetForm = this.resetForm.bind(this);
+    this.setName = this.makeSetter('name');
+    this.setEmail = this.makeSetter('email');
+    this.setPhone = this.makeSetter('phone');
+    this.setDate = this.makeSetter('date');
+    this.setTime = this.makeSetter('time');
+    this.setGuests = this.makeSetter('guests');
+    this.setMessage = this.makeSetter('message');
+  }
+  componentDidMount() {
+    var self = this;
+    import('./restaurant-shared.js').then(function (mod) {
+      self.setState({ minDate: mod.todayISO() });
+    });
+  }
+  makeSetter(field) {
+    var self = this;
+    return function (e) {
+      var val = e.target.value;
+      self.setState(function (s) {
+        var nv = Object.assign({}, s.formValues);
+        nv[field] = val;
+        var ne = Object.assign({}, s.errors);
+        ne[field] = undefined;
+        return { formValues: nv, errors: ne };
+      });
+    };
+  }
+  validate() {
+    var v = this.state.formValues;
+    var errors = {};
+    if (!v.name || v.name.trim().length < 2) errors.name = 'Ange ditt namn.';
+    if (!v.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.email = 'Ange en giltig e-postadress.';
+    if (!v.phone || !/^[0-9+()\s-]{6,20}$/.test(v.phone)) errors.phone = 'Ange ett giltigt telefonnummer.';
+    if (!v.date) errors.date = 'Välj ett datum.';
+    if (!v.time) errors.time = 'Välj en tid.';
+    if (!v.guests) errors.guests = 'Ange antal gäster.';
+    return errors;
+  }
+  handleSubmit(e) {
+    e.preventDefault();
+    var errors = this.validate();
+    if (Object.keys(errors).length === 0) {
+      this.setState({ submitted: true, errors: {} });
+    } else {
+      this.setState({ errors: errors });
+    }
+  }
+  resetForm() {
+    this.setState({
+      formValues: { name: '', email: '', phone: '', date: '', time: '', guests: '2', message: '' },
+      errors: {},
+      submitted: false,
+    });
+  }
+  renderVals() {
+    return {
+      rootRef: this.rootRef,
+      formValues: this.state.formValues,
+      errors: this.state.errors,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      minDate: this.state.minDate,
+      setName: this.setName,
+      setEmail: this.setEmail,
+      setPhone: this.setPhone,
+      setDate: this.setDate,
+      setTime: this.setTime,
+      setGuests: this.setGuests,
+      setMessage: this.setMessage,
+      handleSubmit: this.handleSubmit,
+      resetForm: this.resetForm,
+      timeSlots: ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30'],
+      guestOptions: ['1', '2', '3', '4', '5', '6', '7', '8', 'Fler än 8'],
+    };
+  }
+}
+</script>
+</body>
+</html>
