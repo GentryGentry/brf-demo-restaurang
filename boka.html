@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boka bord — Restaurang Solkällan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="logo">Solkällan</a>
+  <nav class="nav-links">
+    <a href="index.html">Hem</a>
+    <a href="meny.html">Meny</a>
+    <a href="om.html">Om oss</a>
+    <a href="galleri.html">Galleri</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a href="boka.html" class="btn-cta">Boka bord</a>
+  </nav>
+  <button class="hamburger" aria-label="Meny"><span></span><span></span><span></span></button>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html">Hem</a>
+  <a href="meny.html">Meny</a>
+  <a href="om.html">Om oss</a>
+  <a href="galleri.html">Galleri</a>
+  <a href="kontakt.html">Kontakt</a>
+  <a href="boka.html" class="cta">Boka bord →</a>
+</nav>
+
+<section class="page-header">
+  <p class="eyebrow">Bokning</p>
+  <h1>Boka bord</h1>
+  <p>Fyll i formuläret nedan — vi bekräftar din bokning via e-post inom 24 timmar.</p>
+</section>
+
+<section class="form-section">
+  <div id="booking-success" class="success-panel hidden">
+    <h3>Tack, <span id="summary-name"></span>!</h3>
+    <p>Din bokningsförfrågan för <span id="summary-guests"></span> gäster den <span id="summary-date"></span> kl. <span id="summary-time"></span> är mottagen.</p>
+    <p>Vi bekräftar via e-post inom 24 timmar.</p>
+    <button id="booking-reset" class="btn-reset">Boka en till gång</button>
+  </div>
+
+  <div id="booking-form-wrapper">
+    <form id="booking-form" class="styled-form" novalidate>
+      <div class="field">
+        <label for="booking-name">Namn</label>
+        <input type="text" id="booking-name" placeholder="Förnamn Efternamn">
+      </div>
+      <div class="field">
+        <label for="booking-email">E-post</label>
+        <input type="email" id="booking-email" placeholder="namn@example.se">
+      </div>
+      <div class="field">
+        <label for="booking-phone">Telefon</label>
+        <input type="tel" id="booking-phone" placeholder="070-123 45 67">
+      </div>
+      <div class="field">
+        <label for="booking-date">Datum</label>
+        <input type="date" id="booking-date">
+      </div>
+      <div class="field">
+        <label for="booking-time">Tid</label>
+        <select id="booking-time">
+          <option value="">Välj tid</option>
+          <option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option>
+          <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option>
+          <option>21:00</option><option>21:30</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="booking-guests">Antal gäster</label>
+        <select id="booking-guests">
+          <option value="">Välj antal</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+          <option>Fler än 8</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="booking-message">Meddelande (valfritt)</label>
+        <textarea id="booking-message" rows="4" placeholder="Allergier, önskemål om bord, jubileum..."></textarea>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="btn-submit">Skicka bokningsförfrågan</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col"><p class="footer-brand">Solkällan</p><p>En modern bistro i Stockholm med fokus på säsongsbetonad mat och naturviner.</p></div>
+    <div class="footer-col"><p class="heading">Öppettider</p><p>Tis–Tor 17–22<br>Fre–Lör 12–23<br>Sön 12–20<br>Mån Stängt</p></div>
+    <div class="footer-col"><p class="heading">Kontakt</p><p>Demogatan 42<br>123 45 Stockholm<br>08-123 456 78<br>hej@solkallan.se</p></div>
+    <div class="footer-col"><p class="heading">Följ oss</p><div class="social-links"><a href="#">Instagram</a><a href="#">Facebook</a></div></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Restaurang Solkällan</span>
+    <span>Byggd av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
