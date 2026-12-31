@@ -1,102 +1,89 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Restaurang Solkällan — Modern bistro i Stockholm</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<title>Solkällan – restaurang på Demogatan i Stockholm</title>
+<meta name="description" content="Åtta serveringar i ett gammalt bageri. Boka bord på Solkällan, Demogatan 42 i Stockholm.">
+<meta name="theme-color" content="#140d09">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="typsnitt/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" href="bilder/start-l.avif" media="(min-aspect-ratio: 9/10)">
+<link rel="preload" as="image" type="image/avif" href="bilder/start-p.avif" media="(max-aspect-ratio: 9/10)">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
-<p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></p>
-<header class="nav">
-  <a href="index.html" class="logo">Solkällan</a>
-  <nav class="nav-links">
-    <a href="index.html" class="active">Hem</a>
+<body class="hem">
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<header class="topp">
+  <p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a>.<span> Se även <a href="gatukok/index.html">gatuköket</a>.</span></p>
+  <div class="rad">
+    <a class="namn" href="index.html">Solkällan</a>
+    <button class="menyknapp" aria-expanded="false" aria-controls="nav">Meny</button>
+    <nav id="nav" aria-label="Huvudmeny">
     <a href="meny.html">Meny</a>
     <a href="om.html">Om oss</a>
-    <a href="galleri.html">Galleri</a>
     <a href="kontakt.html">Kontakt</a>
-    <a href="boka.html" class="btn-cta">Boka bord</a>
-  </nav>
-  <button class="hamburger" aria-label="Meny"><span></span><span></span><span></span></button>
+    <a class="boka" href="boka.html">Boka bord</a>
+    </nav>
+  </div>
 </header>
-<nav class="mobile-menu">
-  <a href="index.html" class="active">Hem</a>
-  <a href="meny.html">Meny</a>
-  <a href="om.html">Om oss</a>
-  <a href="galleri.html">Galleri</a>
-  <a href="kontakt.html">Kontakt</a>
-  <a href="boka.html" class="cta">Boka bord →</a>
-</nav>
-
-<section class="hero">
-  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80" alt="Restaurang Solkällans matsal">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <p class="eyebrow">Stockholm · Säsongsbetonat · Naturviner</p>
-    <h1>Restaurang Solkällan</h1>
-    <p class="sub">En modern bistro där säsongens bästa råvaror möter naturliga viner, mitt i hjärtat av Stockholm.</p>
-    <a href="boka.html" class="btn-primary">Boka bord</a>
+<main id="innehall">
+<section class="film" aria-label="Fyra av kvällens rätter">
+  <div class="scen">
+    <picture>
+      <source media="(max-aspect-ratio: 9/10)" srcset="bilder/start-p.avif" type="image/avif">
+      <source media="(max-aspect-ratio: 9/10)" srcset="bilder/start-p.jpg">
+      <source srcset="bilder/start-l.avif" type="image/avif">
+      <img src="bilder/start-l.jpg" alt="Ett mörkt ekbord med en silverklocka över tallriken, ett tänt ljus och ett vinglas." width="1120" height="630" fetchpriority="high">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="skugga"></div>
+    <div class="kap syns ett" data-fran="-1" data-till="0.075">
+      <h1>Solkällan</h1>
+      <p>Åtta serveringar vid elva bord, i ett gammalt bageri på Demogatan.</p><a class="knapp" href="boka.html">Boka bord</a>
+    </div>
+    <div class="kap" data-fran="0.115" data-till="0.225">
+      <h2>Löjrom</h2>
+      <p>Syrad grädde och gräslök i mörk stengodsskål.</p>
+    </div>
+    <div class="kap" data-fran="0.345" data-till="0.455">
+      <h2>Pilgrimsmussla</h2>
+      <p>Stekt på en sida. Brynt smör och örtolja.</p>
+    </div>
+    <div class="kap" data-fran="0.575" data-till="0.685">
+      <h2>Betor</h2>
+      <p>Bakade i salt, skivade tunt och lagda som en ros.</p>
+    </div>
+    <div class="kap" data-fran="0.805" data-till="2">
+      <h2>Solen</h2>
+      <p>Havtorn och vit choklad på rostat smul. Vår sista servering, varje kväll.</p><a class="knapp" href="meny.html">Se hela menyn</a>
+    </div>
   </div>
 </section>
 
-<section class="intro fade-in">
-  <h2>Mat lagad med säsongen i fokus</h2>
-  <p>Hos oss möts svenska rotfrukter, nyfångad fisk och lokalt hantverksöl med samma respekt som ett glas naturvin. Enkelt, hederligt och alltid med smak i centrum — en plats att stanna länge på, mitt i Stockholm.</p>
+<section class="ord">
+  <p>Vi serverar en enda meny. Fyra rätter finns alltid kvar, fyra byts med årstiden. Räkna med tre timmar.</p>
 </section>
 
-<section class="highlights">
-  <div class="card fade-in" style="animation-delay:0ms">
-    <p class="num">01</p>
-    <h3>Säsongens mat</h3>
-    <p>Menyn skrivs om varje vecka efter vad som är bäst just nu — från Bohuslän till Österlen.</p>
-  </div>
-  <div class="card fade-in" style="animation-delay:120ms">
-    <p class="num">02</p>
-    <h3>Naturliga viner</h3>
-    <p>En noga utvald lista med naturviner och orange wines, valda för att följa maten snarare än tvärtom.</p>
-  </div>
-  <div class="card fade-in" style="animation-delay:240ms">
-    <p class="num">03</p>
-    <h3>Varm atmosfär</h3>
-    <p>Levande ljus, knarrande trägolv och sorlet av goda samtal — som ett kvarterscafé i Paris, med svensk själ.</p>
-  </div>
+<section class="kort">
+  <dl>
+    <div><dt>Meny</dt><dd>2 400 kr</dd></div>
+    <div><dt>Vinpaket</dt><dd>1 600 kr</dd></div>
+    <div><dt>Alkoholfritt paket</dt><dd>900 kr</dd></div>
+    <div><dt>Öppet</dt><dd>Tisdag till lördag, från 18.00</dd></div>
+  </dl>
+  <p><a class="knapp mork" href="boka.html">Välj bord på ritningen</a></p>
 </section>
-
-<section class="cta-banner fade-in">
-  <h2>Redo för en kväll hos oss?</h2>
-  <p>Boka bord på under en minut.</p>
-  <a href="boka.html" class="btn-primary">Boka bord</a>
-</section>
-
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <p class="footer-brand">Solkällan</p>
-      <p>En modern bistro i Stockholm med fokus på säsongsbetonad mat och naturviner.</p>
-    </div>
-    <div class="footer-col">
-      <p class="heading">Öppettider</p>
-      <p>Tis–Tor 17–22<br>Fre–Lör 12–23<br>Sön 12–20<br>Mån Stängt</p>
-    </div>
-    <div class="footer-col">
-      <p class="heading">Kontakt</p>
-      <p>Demogatan 42<br>123 45 Stockholm<br>08-465 004 30<br>hej@solkallan.example</p>
-    </div>
-    <div class="footer-col">
-      <p class="heading">Följ oss</p>
-      <div class="social-links"><a href="#">Instagram</a><a href="#">Facebook</a></div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Restaurang Solkällan</span>
-    <span>Byggd av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
-  </div>
+</main>
+<footer>
+  <p class="namn">Solkällan</p>
+  <p>Demogatan 42, 123 45 Stockholm</p>
+  <p><a href="tel:+46846500430">08-465 004 30</a></p>
+  <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
+  <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
-
-<script src="script.js"></script>
+<script src="script.js" defer></script>
+<script src="film/data.js" defer></script>
+<script src="skrollfilm.js" defer></script>
 </body>
 </html>
