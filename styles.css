@@ -44,7 +44,7 @@ nav .boka { font-weight: 600; }
 
 /* Skrollfilmen */
 .film { position: relative; height: 900vh; background: var(--ek); color: #fff; }
-.scen { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
+.scen { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 360px; overflow: hidden; }
 .scen img, .scen canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .scen canvas { opacity: 0; }
 .skugga { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #140d09d9, #140d0999 30%, #140d0900 58%), linear-gradient(#140d09a6, #140d0900 22%); }
