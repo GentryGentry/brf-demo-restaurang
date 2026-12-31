@@ -5,12 +5,13 @@
   const satt = (oppen) => { document.body.classList.toggle('oppen', oppen); knapp.setAttribute('aria-expanded', oppen); knapp.textContent = oppen ? 'Stäng' : 'Meny'; };
   knapp.addEventListener('click', () => satt(!document.body.classList.contains('oppen')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('oppen')) { satt(false); knapp.focus(); } });
-  if (film) { const f = () => topp.classList.toggle('fast', film.getBoundingClientRect().bottom < topp.offsetHeight); addEventListener('scroll', f, { passive: true }); f(); }
+  if (film) { const f = () => topp.classList.toggle('fast', film.getBoundingClientRect().bottom < innerHeight - 24); addEventListener('scroll', f, { passive: true }); f(); }
+  else { const f = () => { topp.style.top = `-${$('.demo-rad').offsetHeight}px`; }; addEventListener('resize', f, { passive: true }); f(); document.fonts?.ready.then(f); }
 
   // Årstider på menyn. Sidan öppnar med den årstid som är nu.
   const val = $$('[data-valj]');
   const visa = (k) => { val.forEach((b) => b.setAttribute('aria-pressed', b.dataset.valj === k)); $$('[data-arstid]').forEach((l) => { l.hidden = l.dataset.arstid !== k; }); };
-  if (val.length) { val.forEach((b) => b.addEventListener('click', () => visa(b.dataset.valj))); visa(['vinter', 'vinter', 'var', 'var', 'var', 'sommar', 'sommar', 'sommar', 'host', 'host', 'host', 'vinter'][new Date().getMonth()]); }
+  if ($('[data-arstid]')) { val.forEach((b) => b.addEventListener('click', () => visa(b.dataset.valj))); visa(['vinter', 'vinter', 'var', 'var', 'var', 'sommar', 'sommar', 'sommar', 'host', 'host', 'host', 'vinter'][new Date().getMonth()]); }
 
   // Fält
   const KOLL = {
@@ -41,6 +42,7 @@
       if (b.disabled && valt === b) valt = null;
     });
     bord.forEach((b) => b.setAttribute('aria-pressed', b === valt));
+    $('button[type=submit]', bok).textContent = valt ? `Boka bord ${valt.dataset.bord} kl. ${las('tid')}` : 'Boka';
     besked.textContent = valt ? `Bord ${valt.dataset.bord} för ${g} ${g > 1 ? 'gäster' : 'gäst'}, ${lang.format(d)} kl. ${las('tid')}.` : lediga ? `${lediga} ${lediga > 1 ? 'bord är lediga' : 'bord är ledigt'} då. Välj ett på ritningen.` : 'Alla bord som räcker till är upptagna då. Prova en annan tid eller kväll.';
   }
   bord.forEach((b) => b.addEventListener('click', () => { valt = valt === b ? null : b; $('.klart', bok).hidden = true; rita(); }));

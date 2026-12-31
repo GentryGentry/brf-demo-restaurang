@@ -21,7 +21,7 @@ button, input { font: inherit; color: inherit; } button { cursor: pointer; }
 .knapp { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 14px 34px; border: 0; background: var(--rod); color: #fff; font-weight: 800; font-size: 1.25rem; text-decoration: none; transition: background-color .15s, transform .15s var(--ut); }
 .knapp:hover { background: var(--svart); } .knapp:active { transform: scale(.97); }
 
-.film { position: relative; height: 760vh; }
+.film { position: relative; height: 620vh; }
 .scen { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 360px; overflow: hidden; }
 .scen img, .scen canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .scen canvas { opacity: 0; }
 .kap { position: absolute; left: var(--kant); top: 53%; width: 45vw; display: grid; gap: clamp(18px, 2vw, 30px); justify-items: start; translate: 0 -50%; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .28s ease-in, visibility 0s .28s; }
@@ -55,10 +55,10 @@ footer { background: var(--svart); color: var(--gul); padding: clamp(80px, 10vw,
 footer p { font-size: 1.375rem; font-weight: 600; overflow-wrap: anywhere; } footer a:hover { color: #fff; } footer dl > div:first-child { padding-top: 0; }
 
 @media (max-width: 900px) { .bygg form, .spalter { grid-template-columns: 1fr; } .kvitto { position: static; min-height: 0; } .topp { flex-direction: column; align-items: flex-start; } }
-@media (max-width: 760px) { .film { height: 640vh; } .topp { padding-top: 12px; } }
+@media (max-width: 760px) { .film { height: 540vh; } .topp { padding-top: 12px; } }
 @media (max-aspect-ratio: 9/10) {
   .kap { top: auto; bottom: clamp(26px, 5vh, 70px); width: auto; right: var(--kant); translate: none; gap: 14px; }
-  .kap h1 { font-size: 17vw; } .kap h2 { font-size: 19vw; }
+  .kap h1 { font-size: min(19.6vw, 11svh); } .kap h2 { font-size: 19vw; }
 }
 @media (max-height: 500px) and (min-aspect-ratio: 9/10) { .kap, .kap.syns { top: auto; bottom: 18px; translate: none; gap: 10px; } .kap h1 { font-size: 15svh; } .topp { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 8px; } .knapp { min-height: 52px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .film { height: 450vh; } }

@@ -144,9 +144,9 @@
   const narbild = kap.map((k) => { const z = k.dataset.zoom?.split(' ').map(Number), a = +k.dataset.fran, b = +k.dataset.till; return { a, b, z }; }), harZoom = narbild.some((k) => k.z);
   function zooma() {
     if (!harZoom || lugn) return;
-    const at = (k) => (k.z ? [k.z[0], ...(form === 'l' ? k.z.slice(1, 3) : k.z.slice(3, 5)), 1] : [1, 0, 0, 0]);
+    const at = (k, u) => (k.z ? [k.z[0] * (k.b > 1 ? 1 : 0.95 + 0.1 * u), ...(form === 'l' ? k.z.slice(1, 3) : k.z.slice(3, 5)), 1] : [1, 0, 0, 0]);
     let i = 0; while (i < narbild.length - 1 && nuP > narbild[i + 1].a) i++;
-    const A = at(narbild[i]), B = i < narbild.length - 1 ? at(narbild[i + 1]) : A, slut = narbild[i].b, start = narbild[i + 1]?.a ?? 9;
+    const A = at(narbild[i], klam((nuP - narbild[i].a) / (narbild[i].b - narbild[i].a))), B = i < narbild.length - 1 ? at(narbild[i + 1], 0) : A, slut = narbild[i].b, start = narbild[i + 1]?.a ?? 9;
     const q = klam((nuP - slut) / (start - slut)), m = q * q * (3 - 2 * q);
     const lada = Math.max(W / set.w, H / set.h), ruta = ([z, x, y, pa]) => { // var bilden hamnar för ett kapitel
       if (!pa) return [1, 0, 0];
