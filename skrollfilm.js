@@ -19,7 +19,7 @@
   // ---- Ritning ----
   const FB = 96, FH = 54, STEG = 4 + FB * FH * 2, GLES = 10;
   let gl, U, tid2d = null, texturer = new Map(), slag = 0;
-  const VS = 'attribute vec2 p;uniform vec2 k;varying vec2 u;void main(){u=vec2(p.x,1.-p.y);gl_Position=vec4((p*2.-1.)*k,0.,1.);}';
+  const VS = 'attribute vec2 p;uniform vec2 k,o;varying vec2 u;void main(){u=vec2(p.x,1.-p.y);gl_Position=vec4((p*2.-1.)*k+o,0.,1.);}';
   const FS = `precision highp float;varying vec2 u;uniform sampler2D A,B,F;uniform float t;uniform vec2 sk;
     float inne(vec2 q){vec2 s=step(vec2(0.),q)*step(q,vec2(1.));return s.x*s.y;}
     void main(){
@@ -36,7 +36,7 @@
     gl.linkProgram(pr); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
     const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    U = Object.fromEntries(['k', 'A', 'B', 'F', 't', 'sk'].map((n) => [n, gl.getUniformLocation(pr, n)]));
+    U = Object.fromEntries(['k', 'o', 'A', 'B', 'F', 't', 'sk'].map((n) => [n, gl.getUniformLocation(pr, n)]));
     gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.F, 2); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     texturer = new Map();
   }
@@ -55,14 +55,17 @@
     }
     o.slag = slag; return o.tex;
   }
+  let zoom = [1, 0, 0]; // skala och förskjutning av bildens mitt i andelar av rutan
+  const fond = (D.fond || [0, 0, 0]);
   function lagg(nA, A, par) {
-    const { w, h } = set, s = Math.max(duk.width / w, duk.height / h);
-    if (tid2d) { tid2d.drawImage(par && par.t > 0.5 ? par.B : A, (duk.width - w * s) / 2, (duk.height - h * s) / 2, w * s, h * s); return; }
+    const { w, h } = set, s = Math.max(duk.width / w, duk.height / h) * zoom[0];
+    if (tid2d) { tid2d.fillStyle = `rgb(${fond})`; tid2d.fillRect(0, 0, duk.width, duk.height); tid2d.drawImage(par && par.t > 0.5 ? par.B : A, (duk.width - w * s) / 2 + zoom[1] * duk.width, (duk.height - h * s) / 2 + zoom[2] * duk.height, w * s, h * s); return; }
     if (!gl) return;
     const tA = textur(nA, A), tB = par && textur(par.nB, par.B), tF = par && textur('f' + nA, par.f);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tA);
     if (par) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tB); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tF); gl.uniform2f(U.sk, par.sk / w, par.sk / h); }
-    gl.uniform2f(U.k, w * s / duk.width, h * s / duk.height); gl.uniform1f(U.t, par ? par.t : 0);
+    gl.uniform2f(U.k, w * s / duk.width, h * s / duk.height); gl.uniform2f(U.o, zoom[1] * 2, -zoom[2] * 2); gl.uniform1f(U.t, par ? par.t : 0);
+    gl.clearColor(fond[0] / 255, fond[1] / 255, fond[2] / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
@@ -137,6 +140,21 @@
     const i = t < 0.5 ? a : b;
     for (let d = 0; d < set.n; d++) for (const j of [i - d, i + d]) { const k = klara.get(j); if (k) { lagg(j, k); duk.style.opacity = 1; return; } }
   }
+  // Närbild: data-zoom="skala x y x y" på ett kapitel (punkt i bilden, först liggande och sedan stående format)
+  const narbild = kap.map((k) => { const z = k.dataset.zoom?.split(' ').map(Number), a = +k.dataset.fran, b = +k.dataset.till; return { a, b, z }; }), harZoom = narbild.some((k) => k.z);
+  function zooma() {
+    if (!harZoom || lugn) return;
+    const at = (k) => (k.z ? [k.z[0], ...(form === 'l' ? k.z.slice(1, 3) : k.z.slice(3, 5)), 1] : [1, 0, 0, 0]);
+    let i = 0; while (i < narbild.length - 1 && nuP > narbild[i + 1].a) i++;
+    const A = at(narbild[i]), B = i < narbild.length - 1 ? at(narbild[i + 1]) : A, slut = narbild[i].b, start = narbild[i + 1]?.a ?? 9;
+    const q = klam((nuP - slut) / (start - slut)), m = q * q * (3 - 2 * q);
+    const lada = Math.max(W / set.w, H / set.h), ruta = ([z, x, y, pa]) => { // var bilden hamnar för ett kapitel
+      if (!pa) return [1, 0, 0];
+      const f = [form === 'l' ? 0.73 : 0.5, form === 'l' ? 0.5 : 0.36];
+      return [z, f[0] - 0.5 - z * (x - 0.5) * set.w * lada / W, f[1] - 0.5 - z * (y - 0.5) * set.h * lada / H];
+    }, a = ruta(A), b = ruta(B);
+    zoom = a.map((e, j) => e + (b[j] - e) * m);
+  }
   function kapitel() { for (const k of kap) { const pa = nuP >= +k.dataset.fran && nuP <= +k.dataset.till; if (k.classList.contains('syns') !== pa) { k.classList.toggle('syns', pa); k.inert = !pa; } } }
   function begar() { if (!raf) raf = requestAnimationFrame(steg); }
   function steg(nu) {
@@ -147,7 +165,7 @@
     if (lugn) { // ingen rörelse: hoppa mellan stoppen
       const k = kap.find((q) => nuP <= +q.dataset.till) || kap.at(-1); nuT = tidAv(klam((+k.dataset.fran + +k.dataset.till) / 2));
     } else nuT = tidAv(nuP);
-    rita(); kapitel(); film.style.setProperty('--p', nuP.toFixed(4));
+    zooma(); rita(); kapitel(); film.style.setProperty('--p', nuP.toFixed(4));
     if (nuP !== malP) begar(); else forra = 0;
   }
   function matt() {

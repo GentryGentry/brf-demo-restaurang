@@ -15,7 +15,7 @@ def avif(b,q=KV): o=io.BytesIO(); Image.fromarray(b).save(o,'AVIF',quality=q,spe
 def par(q):
     a,b=(x[...,::-1].copy() for x in q); f,r=flode(a,b); M=cv2.resize(cv2.medianBlur(mitt(f,r),5),(FB,FH),interpolation=cv2.INTER_AREA)
     sk=max(float(np.abs(M).max()),1e-3); return struct.pack('<f',sk)+np.clip(np.round(M/sk*127)+128,0,255).astype(np.uint8).tobytes()
-D=dict(tider={},matt={},vag=VAG); H=hashlib.sha1()
+D=dict(fond=BG.tolist() if N=='kebab' else [20,13,9],tider={},matt={},vag=VAG); H=hashlib.sha1()
 for f in 'lp':
     T=json.load(open(f'/tmp/k3d/{N}-{f}.json')); L=[(t,f'{U}{N}-{f}{i:03d}.png') for i,t in enumerate(T)]; L=[x for x in L if os.path.exists(x[1])]; n=len(L)
     with ThreadPoolExecutor(4) as ex: I=list(ex.map(las,[x[1] for x in L])); B=list(ex.map(avif,I)); R=list(ex.map(par,zip(I,I[1:])))
