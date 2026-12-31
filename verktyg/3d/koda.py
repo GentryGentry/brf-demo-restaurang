@@ -5,11 +5,11 @@ from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'/tmp/k3d'); from flode import flode,mitt
 N,P=sys.argv[1:3]; U='/tmp/k3d/ut/'; FB,FH=96,54; KV=int(os.environ.get('KVALITET','52')); FART=int(os.environ.get('FART','6'))
-BG=np.array([242,197,0]) ; VAG=json.load(open(f'/tmp/k3d/{N}-vag.json'))
+BG=np.array([242,197,0]); LJUS=np.array([.93,.84,.72]); VAG=json.load(open(f'/tmp/k3d/{N}-vag.json'))
 os.makedirs(P+'/film',exist_ok=True); os.makedirs(P+'/bilder',exist_ok=True)
 def las(f):
     i=np.asarray(Image.open(f)).astype(np.float32)
-    if N=='kebab': a=i[...,3:]/255; i=i[...,:3]*a+BG*(1-a)
+    if N=='kebab': a=i[...,3:]/255; i=255*np.clip(i[...,:3]/255*LJUS,0,1)**1.22*a+BG*(1-a) # mörkare och varmare ljus på maten, fonden är orörd
     return i[...,:3].clip(0,255).round().astype(np.uint8)
 def avif(b,q=KV): o=io.BytesIO(); Image.fromarray(b).save(o,'AVIF',quality=q,speed=FART,subsampling='4:4:4' if N=='kebab' else '4:2:0'); return o.getvalue()
 def par(q):
