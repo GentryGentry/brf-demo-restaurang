@@ -9,10 +9,10 @@ Två exempelwebbplatser från Danielsson & Gentry. Allt innehåll är påhittat,
 
 ## Göra om filmerna
 
-Skripten ligger i `verktyg/3d` och kräver Python med `bpy` (Blender), `opencv-python-headless`, `numpy` och `pillow`. De läser och skriver i `/tmp/k3d`, så kopiera dit dem först.
+Skripten ligger i `verktyg/3d` och kräver Python med `bpy` (Blender), `opencv-python-headless`, `numpy` och `pillow`. De läser och skriver i `/tmp/k3d`, så kopiera dit dem först. `mat.py` innehåller råvarornas ytor (färg per punkt, fibrer, stekyta, såser).
 
-    python bord.py allt      # restaurangen, cirka 2 timmar på fyra kärnor
-    python kebab.py allt     # gatuköket, cirka 40 minuter
+    python bord.py allt      # restaurangen, cirka 3 timmar på fyra kärnor
+    python kebab.py allt     # gatuköket, cirka 70 minuter
     python koda.py bord .
     python koda.py kebab gatukok
 
