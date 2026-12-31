@@ -149,5 +149,6 @@ body > footer a:hover { color: #fff; } .sist { margin-top: 34px; }
   .kap { translate: 0 16px; }
 }
 @view-transition { navigation: auto; }
+@media (max-height: 500px) and (min-aspect-ratio: 9/10) { .kap, .kap.syns { top: auto; bottom: 18px; translate: none; gap: 10px; } .kap h1 { font-size: 3.2rem; } .kap h2 { font-size: 2.6rem; } .kap p { font-size: 1.125rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .film { height: 500vh; } @view-transition { navigation: none; } }
 @media (scripting: none) { .film { height: auto; } .scen { position: relative; } .menyknapp { display: none; } nav { display: flex; position: static; flex-wrap: wrap; background: none; color: inherit; border: 0; padding: 0; } }

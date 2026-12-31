@@ -60,5 +60,6 @@ footer p { font-size: 1.375rem; font-weight: 600; overflow-wrap: anywhere; } foo
   .kap { top: auto; bottom: clamp(26px, 5vh, 70px); width: auto; right: var(--kant); translate: none; gap: 14px; }
   .kap h1 { font-size: 17vw; } .kap h2 { font-size: 19vw; }
 }
+@media (max-height: 500px) and (min-aspect-ratio: 9/10) { .kap, .kap.syns { top: auto; bottom: 18px; translate: none; gap: 10px; } .kap h1 { font-size: 15svh; } .topp { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 8px; } .knapp { min-height: 52px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .film { height: 450vh; } }
 @media (scripting: none) { .film { height: auto; } .scen { position: relative; } }
