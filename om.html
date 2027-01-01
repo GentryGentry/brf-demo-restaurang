@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f3f0">
+<meta name="theme-color" content="#0d0c0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="typsnitt/tangerine-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,28 +26,26 @@
     <button class="menyknapp" aria-expanded="false" aria-controls="nav">Meny</button>
     <nav id="nav" aria-label="Huvudmeny">
     <a href="meny.html">Meny</a>
-    <a href="om.html" aria-current=page>Om oss</a>
+    <a href="om.html" aria-current="page">Om oss</a>
     <a href="kontakt.html">Kontakt</a>
     <a class="boka" href="boka.html">Boka bord</a>
     </nav>
   </div>
 </header>
 <main id="innehall">
-<div class="sida om">
-  <h1>Kvällsljuset i det gamla bageriet gav oss namnet</h1>
-  <div class="text">
-    <p>Solkällan öppnade 2019 i ett gammalt bageri på Demogatan. Det stora fönstret mot väster finns kvar, och på sommaren går solen ner över borden medan du äter.</p>
-    <p>Grönsakerna kommer från odlare utanför Uppsala, fisken från västkusten och köttet från gårdar inom en dagsresa.</p>
+<div class="ljus bakgrund" data-fast data-x=".7"></div>
+<div class="intro">
+  <div class="intro-text">
+    <h1>Kvällsljuset i det gamla bageriet gav oss namnet</h1>
   </div>
+</div>
+<div class="om">
+  <div class="text"><p class="ingress">Solkällan öppnade 2019 i ett gammalt bageri på Demogatan. Det stora fönstret mot väster finns kvar, och på sommaren går solen ner över borden medan du äter.</p><p>Grönsakerna kommer från odlare utanför Uppsala, fisken från västkusten och köttet från gårdar inom en dagsresa.</p></div>
   <blockquote>
     <p>”Jag vill att varje tallrik ska kännas som en årstid. Inget onödigt, bara det som är bäst just nu.”</p>
     <footer>Elin Bergström, kökschef</footer>
   </blockquote>
-  <div class="text">
-    <p>Elin har arbetat i kök från Skåne till Bryssel. Köket är öppet mot matsalen, och den som väljer ett bord vid köket ser allt som händer.</p>
-    <p>Vinlistan är kort. Vår sommelier väljer små producenter och viner som följer maten.</p>
-    <p><a class="lank" href="boka.html">Boka bord</a></p>
-  </div>
+  <div class="text hoger"><p>Elin har arbetat i kök från Skåne till Bryssel. Köket är öppet mot matsalen, och den som väljer ett bord vid köket ser allt som händer.</p><p>Vinlistan är kort. Vår sommelier väljer små producenter och viner som följer maten.</p><p><a class="lank" href="boka.html">Boka bord</a></p></div>
 </div>
 </main>
 <footer>
@@ -57,6 +55,7 @@
   <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
   <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
+<script src="ljus.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

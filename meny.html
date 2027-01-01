@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f3f0">
+<meta name="theme-color" content="#0d0c0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="typsnitt/tangerine-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
     <a class="namn" href="index.html">Solkällan</a>
     <button class="menyknapp" aria-expanded="false" aria-controls="nav">Meny</button>
     <nav id="nav" aria-label="Huvudmeny">
-    <a href="meny.html" aria-current=page>Meny</a>
+    <a href="meny.html" aria-current="page">Meny</a>
     <a href="om.html">Om oss</a>
     <a href="kontakt.html">Kontakt</a>
     <a class="boka" href="boka.html">Boka bord</a>
@@ -33,11 +33,16 @@
   </div>
 </header>
 <main id="innehall">
-<div class="sida mitt">
-  <h1>Kvällens meny</h1>
-  <div class="arstider" role="group" aria-label="Välj årstid">
+<div class="ljus bakgrund" data-fast data-x=".68"></div>
+<div class="intro">
+  <div class="intro-text">
+    <h1>Kvällens meny</h1>
+    <div class="arstider" role="group" aria-label="Välj årstid">
     <button type="button" data-valj="vinter" aria-pressed="true">Vinter</button><button type="button" data-valj="var" aria-pressed="false">Vår</button><button type="button" data-valj="sommar" aria-pressed="false">Sommar</button><button type="button" data-valj="host" aria-pressed="false">Höst</button>
   </div>
+  </div>
+</div>
+<div class="menyn">
   <ol class="ratter" id="arstid-vinter" data-arstid="vinter">
     <li><h2>Löjrom</h2><p>Syrad grädde, gräslök</p></li>
     <li><h2>Jordärtskocka</h2><p>Kastanj och ett halvt dygns buljong</p></li>
@@ -78,13 +83,16 @@
     <li><h2>Päron</h2><p>Lagerblad</p></li>
     <li><h2>Solen</h2><p>Havtorn, vit choklad, rostat smul</p></li>
   </ol>
-  <dl class="pris">
-    <div><dt>Meny, åtta serveringar</dt><dd>3 900 kr</dd></div>
-    <div><dt>Vinpaket</dt><dd>2 900 kr</dd></div>
-    <div><dt>Alkoholfritt paket</dt><dd>1 600 kr</dd></div>
-  </dl>
-  <p class="not">Vi lagar gärna utan kött, fisk, gluten eller laktos. Skriv det för varje gäst när du bokar.</p>
-  <p><a class="knapp mork" href="boka.html">Boka bord</a></p>
+  <aside class="menysida">
+    <p class="ingress">En meny för hela bordet. Räkna med tre timmar.</p>
+    <dl class="pris">
+      <div><dt>Meny, åtta serveringar</dt><dd>3 900 kr</dd></div>
+      <div><dt>Vinpaket</dt><dd>2 900 kr</dd></div>
+      <div><dt>Alkoholfritt paket</dt><dd>1 600 kr</dd></div>
+    </dl>
+    <p class="tips">Vi lagar gärna utan kött, fisk, gluten eller laktos. Skriv det för varje gäst när du bokar.</p>
+    <a class="knapp" href="boka.html">Boka bord</a>
+  </aside>
 </div>
 </main>
 <footer>
@@ -94,6 +102,7 @@
   <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
   <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
+<script src="ljus.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>
