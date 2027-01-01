@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boka bord – Solkällan</title>
-<meta name="description" content="Välj kväll, tid och bord på ritningen över Solkällans matsal.">
+<meta name="description" content="Välj kväll, tid och plats på Solkällan. Fullbokat? Ställ dig i kön.">
 <meta property="og:title" content="Boka bord – Solkällan">
-<meta property="og:description" content="Välj kväll, tid och bord på ritningen över Solkällans matsal.">
+<meta property="og:description" content="Välj kväll, tid och plats på Solkällan. Fullbokat? Ställ dig i kön.">
 <meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,38 +34,35 @@
 <main id="innehall">
 <form class="sida bokning" id="bokning" novalidate>
   <h1>Boka bord</h1>
-  <div class="val">
-    <fieldset><legend>Gäster</legend><div class="brickor" id="gaster"><label><input type="radio" name="gaster" value="1"><span>1</span></label><label><input type="radio" name="gaster" value="2" checked><span>2</span></label><label><input type="radio" name="gaster" value="3"><span>3</span></label><label><input type="radio" name="gaster" value="4"><span>4</span></label><label><input type="radio" name="gaster" value="5"><span>5</span></label><label><input type="radio" name="gaster" value="6"><span>6</span></label></div></fieldset>
-    <fieldset><legend>Kväll</legend><div class="brickor" id="dagar"></div></fieldset>
-    <fieldset><legend>Tid</legend><div class="brickor"><label><input type="radio" name="tid" value="18.00"><span>18.00</span></label><label><input type="radio" name="tid" value="18.30"><span>18.30</span></label><label><input type="radio" name="tid" value="19.00" checked><span>19.00</span></label><label><input type="radio" name="tid" value="19.30"><span>19.30</span></label><label><input type="radio" name="tid" value="20.00"><span>20.00</span></label></div></fieldset>
+  <noscript><p>Bokningen kräver JavaScript. Ring oss på 08-465 004 30.</p></noscript>
+  <div class="steg">
+    <fieldset><legend>Gäster</legend><div class="brickor"><label><input type="radio" name="gaster" value="1"><span>1</span></label><label><input type="radio" name="gaster" value="2" checked><span>2</span></label><label><input type="radio" name="gaster" value="3"><span>3</span></label><label><input type="radio" name="gaster" value="4"><span>4</span></label><label><input type="radio" name="gaster" value="5"><span>5</span></label><label><input type="radio" name="gaster" value="6"><span>6</span></label></div><p class="tips">Är ni fler än sex? <a href="kontakt.html">Skriv till oss</a>.</p></fieldset>
+    <fieldset><legend>Kväll</legend>
+      <div class="manader" role="group" aria-label="Månad"></div>
+      <div class="kalender"></div>
+      <p class="tips" id="kaltips" role="status"></p>
+    </fieldset>
+    <fieldset><legend>Tid</legend><div class="brickor"><label><input type="radio" name="tid" value="18.00" checked><span>18.00</span></label><label><input type="radio" name="tid" value="18.45"><span>18.45</span></label><label><input type="radio" name="tid" value="19.30"><span>19.30</span></label></div></fieldset>
+    <fieldset><legend>Var vill ni sitta?</legend>
+      <div class="platser">
+        <label><input type="radio" name="plats" value="Vid fönstret" checked><span><b>Vid fönstret</b> Kvällssol från maj till augusti</span></label>
+        <label><input type="radio" name="plats" value="Vid köket"><span><b>Vid köket</b> Ni ser varje tallrik läggas upp</span></label>
+        <label><input type="radio" name="plats" value="I salen"><span><b>I salen</b> Lugnast, längst från köket</span></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Allergier och önskemål</legend>
+      <div id="allergier"></div>
+      <p class="tips">Lämna tomt om det inte finns något. Köket använder uppgifterna till er kväll, sedan raderas de.</p>
+    </fieldset>
+    <fieldset class="uppg"><legend>Dina uppgifter</legend><div class="falt"><label for="namn">Namn</label><input id="namn" name="namn" type="text" autocomplete="name" aria-describedby="namn-fel"><p class="fel" id="namn-fel"></p></div><div class="falt"><label for="epost">E-post</label><input id="epost" name="epost" type="email" autocomplete="email" aria-describedby="epost-fel"><p class="fel" id="epost-fel"></p></div><div class="falt"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" aria-describedby="telefon-fel"><p class="fel" id="telefon-fel"></p></div></fieldset>
   </div>
-  <div class="rum-ram">
-    <div class="rum" role="group" aria-label="Ritning över matsalen, välj bord">
-      <span class="vagg fonster">Skyltfönstret</span><span class="vagg kok">Köket</span><span class="vagg dorr">Entré</span>
-        <button type="button" class="bord r" data-bord="1" data-platser="2" style="left:10%;top:14%"><b>1</b></button>
-        <button type="button" class="bord r" data-bord="2" data-platser="2" style="left:10%;top:40%"><b>2</b></button>
-        <button type="button" class="bord r" data-bord="3" data-platser="2" style="left:10%;top:66%"><b>3</b></button>
-        <button type="button" class="bord k" data-bord="4" data-platser="4" style="left:34%;top:16%"><b>4</b></button>
-        <button type="button" class="bord k" data-bord="5" data-platser="4" style="left:34%;top:46%"><b>5</b></button>
-        <button type="button" class="bord r" data-bord="6" data-platser="2" style="left:34%;top:76%"><b>6</b></button>
-        <button type="button" class="bord l" data-bord="7" data-platser="6" style="left:57%;top:24%"><b>7</b></button>
-        <button type="button" class="bord k" data-bord="8" data-platser="4" style="left:57%;top:56%"><b>8</b></button>
-        <button type="button" class="bord r" data-bord="9" data-platser="2" style="left:80%;top:58%"><b>9</b></button>
-        <button type="button" class="bord r" data-bord="10" data-platser="2" style="left:80%;top:80%"><b>10</b></button>
-        <button type="button" class="bord k" data-bord="11" data-platser="4" style="left:57%;top:85%"><b>11</b></button>
-    </div>
-    <p class="nyckel">Streckade bord är upptagna eller för små.</p>
-    <p id="besked" role="status"></p>
-    <noscript><p>Bordsvalet kräver JavaScript. Ring oss på 08-465 004 30.</p></noscript>
-  </div>
-  <div class="uppg">
-    <div class="falt"><label for="namn">Namn</label><input id="namn" name="namn" type="text" autocomplete="name" aria-describedby="namn-fel"><p class="fel" id="namn-fel"></p></div>
-    <div class="falt"><label for="epost">E-post</label><input id="epost" name="epost" type="email" autocomplete="email" aria-describedby="epost-fel"><p class="fel" id="epost-fel"></p></div>
-    <div class="falt"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" aria-describedby="telefon-fel"><p class="fel" id="telefon-fel"></p></div>
-    <div class="falt"><label for="onskemal">Allergier eller önskemål (valfritt)</label><textarea id="onskemal" name="onskemal" rows="5" aria-describedby="onskemal-fel"></textarea><p class="fel" id="onskemal-fel"></p></div>
+  <aside class="kvall" aria-label="Din bokning">
+    <div role="status"><h2 id="k-dag">Välj en kväll</h2><p id="k-rad"></p><p id="k-sol"></p></div>
+    <dl><div><dt id="k-hp">Handpenning</dt><dd id="k-sum"></dd></div></dl>
+    <p class="tips" id="k-villkor"></p>
     <button class="knapp mork" type="submit">Boka</button>
-    <p class="klart" role="status" hidden></p>
-  </div>
+    <p class="klart" role="status" tabindex="-1" hidden></p>
+  </aside>
 </form>
 </main>
 <footer>

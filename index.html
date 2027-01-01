@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solkällan – restaurang på Demogatan i Stockholm</title>
-<meta name="description" content="Åtta serveringar i ett gammalt bageri. Boka bord på Solkällan, Demogatan 42 i Stockholm.">
+<meta name="description" content="En kväll, från sol till ljus. Åtta serveringar i ett gammalt bageri på Demogatan 42 i Stockholm.">
 <meta property="og:title" content="Solkällan – restaurang på Demogatan i Stockholm">
-<meta property="og:description" content="Åtta serveringar i ett gammalt bageri. Boka bord på Solkällan, Demogatan 42 i Stockholm.">
+<meta property="og:description" content="En kväll, från sol till ljus. Åtta serveringar i ett gammalt bageri på Demogatan 42 i Stockholm.">
 <meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#140d09">
+<meta name="theme-color" content="#0d0c0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="typsnitt/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,61 +34,62 @@
   </div>
 </header>
 <main id="innehall">
-<section class="film" aria-label="Fyra av kvällens rätter">
+<section class="film" aria-label="Solen går ner över en tallrik och ett ljus tänds">
   <div class="scen">
     <picture>
       <source media="(max-aspect-ratio: 9/10)" srcset="bilder/start-p.avif" type="image/avif">
       <source media="(max-aspect-ratio: 9/10)" srcset="bilder/start-p.jpg">
       <source srcset="bilder/start-l.avif" type="image/avif">
-      <img src="bilder/start-l.jpg" alt="Ett mörkt ekbord med en silverklocka över tallriken, ett tänt ljus och ett vinglas." width="1120" height="630" fetchpriority="high">
+      <img src="bilder/start-l.jpg" alt="En vit tallrik uppifrån med en rund, orange dessert i mitten. Solljus faller in genom ett spröjsat fönster." width="1280" height="720" fetchpriority="high">
     </picture>
     <canvas aria-hidden="true"></canvas>
     <div class="skugga"></div>
-    <div class="kap syns ett" data-fran="-1" data-till="0.115">
-      <h1>Solkällan</h1>
-      <p>Åtta serveringar vid elva bord, i ett gammalt bageri på Demogatan.</p><a class="knapp" href="boka.html">Boka bord</a>
+    <div class="kap syns" data-fran="-1" data-till="0.13">
+      <h1>En kväll, <span class="ihop">från sol till ljus</span></h1>
+      <p>Restaurang på Demogatan. <span class="ihop">Åtta serveringar</span> i ett gammalt bageri.</p>
     </div>
-    <div class="kap" data-fran="0.16" data-till="0.29">
-      <h2>Löjrom</h2>
-      <p>Syrad grädde och gräslök i mörk stengodsskål.</p>
+    <div class="kap" data-fran="0.21" data-till="0.40">
+      <p>Fönstret i bageriet vetter mot väster. På sommaren äter du de första serveringarna i sol.</p>
     </div>
-    <div class="kap" data-fran="0.36" data-till="0.485">
-      <h2>Pilgrimsmussla</h2>
-      <p>Stekt på en sida. Brynt smör och örtolja.</p>
+    <div class="kap" data-fran="0.48" data-till="0.66">
+      <p>En enda meny. Räkna med tre timmar.</p>
     </div>
-    <div class="kap" data-fran="0.575" data-till="0.705">
-      <h2>Betor</h2>
-      <p>Bakade i salt, skivade tunt och lagda som en ros.</p>
-    </div>
-    <div class="kap" data-fran="0.795" data-till="2">
+    <div class="kap" data-fran="0.86" data-till="2">
       <h2>Solen</h2>
-      <p>Havtorn och vit choklad på rostat smul. Vår sista servering, varje kväll.</p><a class="knapp" href="meny.html">Se hela menyn</a>
+      <p>Havtorn, vit choklad och rostat smul. Den sista serveringen, varje kväll.</p>
+      <a class="knapp" href="boka.html">Boka bord</a>
     </div>
   </div>
 </section>
 
 <section class="ord">
-  <p>Vi serverar en enda meny. Fyra rätter finns alltid kvar, fyra byts med årstiden. Räkna med tre timmar.</p>
+  <p id="solrad">På sommaren går solen ner medan du äter. På vintern är ljusen redan tända när du kommer.</p>
 </section>
 
-<section class="nu" data-nu>
-  <h2>Just nu</h2>
-  <ul data-arstid="vinter"><li><b>Jordärtskocka</b> <span>Kastanj och ett halvt dygns buljong</span></li><li><b>Torsk</b> <span>Pepparrot, äggula, brynt skum</span></li><li><b>Hjort</b> <span>Svartrot och enbär</span></li><li><b>Blodapelsin</b> <span>Kardemumma</span></li></ul>
-  <ul data-arstid="var" hidden><li><b>Vit sparris</b> <span>Äggula och körvel</span></li><li><b>Röding</b> <span>Ramslök och nypotatis</span></li><li><b>Lamm</b> <span>Ärtor och mynta</span></li><li><b>Rabarber</b> <span>Mandel</span></li></ul>
-  <ul data-arstid="sommar" hidden><li><b>Tomat</b> <span>Kallt tomatvatten och basilika</span></li><li><b>Havskräfta</b> <span>Fänkål och dillblom</span></li><li><b>Kalv</b> <span>Kantareller och färsk lök</span></li><li><b>Jordgubbar</b> <span>Fläder</span></li></ul>
-  <ul data-arstid="host" hidden><li><b>Karljohan</b> <span>Hasselnöt och persilja</span></li><li><b>Piggvar</b> <span>Musselsmör och purjo</span></li><li><b>Anka</b> <span>Plommon och rostad selleri</span></li><li><b>Päron</b> <span>Lagerblad</span></li></ul>
-  <p><a class="lank" href="meny.html">Se alla åtta serveringar</a></p>
+<section class="kortet" aria-label="Menyn just nu">
+  <div data-arstid="vinter">
+    <h2>Vinter</h2>
+    <ol><li>Löjrom</li><li>Jordärtskocka</li><li>Pilgrimsmussla</li><li>Torsk</li><li>Betor</li><li>Hjort</li><li>Blodapelsin</li><li>Solen</li></ol>
+  </div>
+  <div data-arstid="var" hidden>
+    <h2>Vår</h2>
+    <ol><li>Löjrom</li><li>Vit sparris</li><li>Pilgrimsmussla</li><li>Röding</li><li>Betor</li><li>Lamm</li><li>Rabarber</li><li>Solen</li></ol>
+  </div>
+  <div data-arstid="sommar" hidden>
+    <h2>Sommar</h2>
+    <ol><li>Löjrom</li><li>Tomat</li><li>Pilgrimsmussla</li><li>Havskräfta</li><li>Betor</li><li>Kalv</li><li>Jordgubbar</li><li>Solen</li></ol>
+  </div>
+  <div data-arstid="host" hidden>
+    <h2>Höst</h2>
+    <ol><li>Löjrom</li><li>Karljohan</li><li>Pilgrimsmussla</li><li>Piggvar</li><li>Betor</li><li>Anka</li><li>Päron</li><li>Solen</li></ol>
+  </div>
+  <p><a class="lank" href="meny.html">Läs menyn</a></p>
 </section>
 
-<section class="kort">
-  <h2>Pris och tider</h2>
-  <dl>
-    <div><dt>Meny</dt><dd>2 400 kr</dd></div>
-    <div><dt>Vinpaket</dt><dd>1 600 kr</dd></div>
-    <div><dt>Alkoholfritt paket</dt><dd>900 kr</dd></div>
-    <div><dt>Öppet</dt><dd>Tisdag till lördag, från 18.00</dd></div>
-  </dl>
-  <p><a class="knapp mork" href="boka.html">Välj bord på ritningen</a></p>
+<section class="slapp">
+  <h2 id="slapprad">Nya bord släpps den första varje månad klockan 10</h2>
+  <p>Menyn kostar 3 900 kronor. Vi har öppet tisdag till lördag.</p>
+  <p><a class="knapp mork" href="boka.html">Boka bord</a></p>
 </section>
 </main>
 <footer>
