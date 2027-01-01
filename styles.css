@@ -1,7 +1,7 @@
 /* Solkällan. Allt utseende för restaurangens sidor. 3D finns bara i skrollfilmen på startsidan. */
 @font-face { font-family: Italiana; src: url("typsnitt/italiana-latin-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0-2F, U+3A-FFFF; font-display: swap; }
-/* Pinyon Script används bara till namnet Solkällan */
-@font-face { font-family: Pinyon; src: url("typsnitt/pinyon-script-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* Tangerine används bara till namnet Solkällan */
+@font-face { font-family: Tangerine; src: url("typsnitt/tangerine-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Ysabeau; src: url("typsnitt/ysabeau-latin-wght-normal.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }
 @font-face { font-family: Ysabeau; src: url("typsnitt/ysabeau-latin-wght-italic.woff2") format("woff2"); font-weight: 1 1000; font-style: italic; font-display: swap; }
 :root { --duk: #f3f3f0; --ink: #211913; --ink-2: #665b52; --linje: #d2cec7; --ek: #0d0c0d; --ek-text: #cdbfb1; --rom: #a94708; --sol: #f0951a; --kant: clamp(22px, 5.5vw, 104px); --ut: cubic-bezier(.16, 1, .3, 1); }
@@ -10,7 +10,7 @@ html { -webkit-text-size-adjust: 100%; scrollbar-color: #8a7d72 var(--duk); }
 body { margin: 0; font: 400 1.25rem/1.6 Ysabeau, "Gill Sans", sans-serif; font-feature-settings: "lnum"; color: var(--ink); background: var(--duk); caret-color: var(--rom); -webkit-font-smoothing: antialiased; }
 h1, h2, p, dl, dd, ol, blockquote, fieldset { margin: 0; padding: 0; border: 0; }
 h1, h2, .rad2 { font-family: Italiana, Ysabeau, serif; font-weight: 400; letter-spacing: 0; font-synthesis: none; }
-.namn { font-family: Pinyon, Italiana, cursive; font-weight: 400; font-synthesis: none; }
+.namn { font-family: Tangerine, Italiana, cursive; font-weight: 400; font-synthesis: none; }
 h1, h2 { line-height: 1.04; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 4.4vw, 4.2rem); }
 p { text-wrap: pretty; }
@@ -28,7 +28,7 @@ button { cursor: pointer; }
 .topp { position: sticky; top: 0; z-index: 40; background: var(--duk); transition: background-color .35s, color .35s; }
 .demo-rad { font-size: 1rem; line-height: 1.35; padding: 10px var(--kant) 0; color: var(--ink-2); }
 .topp .rad { display: flex; align-items: center; justify-content: space-between; padding-inline: var(--kant); min-height: 78px; }
-.topp .namn { font-size: 2.7rem; line-height: 1.1; transition: opacity .6s, visibility 0s; text-decoration: none; }
+.topp .namn { font-size: 3.2rem; line-height: 1; transition: opacity .6s, visibility 0s; text-decoration: none; }
 nav { display: flex; gap: clamp(20px, 3vw, 52px); }
 nav a { padding: 10px 0; text-decoration: none; }
 nav a:hover, nav a[aria-current] { text-decoration: underline; }
@@ -58,7 +58,7 @@ nav .boka { font-weight: 600; }
 .kap h1, .kap h2 { font-size: clamp(2.5rem, 4vw, 4rem); margin-left: -.03em; }
 .kap p { font-size: clamp(1.2rem, 1.45vw, 1.4rem); line-height: 1.45; max-width: 27ch; color: #f3ebe2; }
 .ihop { white-space: nowrap; } 
-.kap h1.namn { font-size: clamp(5.4rem, 10.5vw, 10.5rem); line-height: .95; margin: 0 0 -.02em -.03em; white-space: nowrap; }
+.kap h1.namn { font-size: clamp(7rem, 14vw, 14rem); line-height: .8; margin: 0 0 -.02em -.03em; white-space: nowrap; }
 .kap .rad2 { font-size: clamp(1.7rem, 2.3vw, 2.3rem); line-height: 1.1; max-width: none; } .rad2 + p { max-width: 36ch; }
 .hem:has(.forst.syns) .topp:not(.fast) .namn { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
 .kap .knapp { margin-top: 10px; }
@@ -147,7 +147,7 @@ fieldset { min-width: 0; }
 .kvall .knapp { width: 100%; } .klart:focus { outline: 0; }
 
 body > footer { background: var(--ek); color: var(--ek-text); padding: clamp(80px, 11vw, 180px) var(--kant) 48px; display: grid; justify-items: center; gap: 6px; text-align: center; }
-body > footer .namn { font-size: clamp(4.4rem, 10vw, 9.4rem); line-height: 1.1; color: #fff; margin-bottom: 34px; }
+body > footer .namn { font-size: clamp(5.8rem, 13vw, 12rem); line-height: 1; color: #fff; margin-bottom: 34px; }
 body > footer a:hover { color: #fff; } .sist { margin-top: 34px; }
 
 @media (max-width: 900px) {
@@ -168,10 +168,10 @@ body > footer a:hover { color: #fff; } .sist { margin-top: 34px; }
 @media (max-aspect-ratio: 9/10) {
   .skugga { background: linear-gradient(#080708cc, #080708b8 32%, #08070800 44%); }
   .kap { top: clamp(116px, 15.5svh, 160px); bottom: auto; right: var(--kant); width: auto; gap: 12px; }
-  .kap:not(.forst) p { max-width: 25ch; } .kap h1.namn { font-size: clamp(4.6rem, 23.5vw, 9rem); } .kap .knapp { margin-top: 4px; min-height: 52px; }
+  .kap:not(.forst) p { max-width: 25ch; } .kap h1.namn { font-size: clamp(5.6rem, 30vw, 12rem); } .kap .knapp { margin-top: 4px; min-height: 52px; }
 }
 @media (max-aspect-ratio: 9/10) and (max-height: 720px) { .skugga { background: linear-gradient(#080708e0, #080708c7 46%, #08070800 62%); } .kap { top: 104px; gap: 8px; } .kap .rad2 { font-size: 1.5rem; } }
 @view-transition { navigation: auto; }
-@media (max-height: 500px) and (min-aspect-ratio: 9/10) { .skugga { background: radial-gradient(75% 90% at 0 100%, #080708f2, #080708b8 50%, #08070800), linear-gradient(#080708e6, #080708cc 90px, #08070800 170px); } .kap { bottom: 18px; gap: 8px; width: 40vw; } .kap h2 { font-size: 2.1rem; } .kap h1.namn { font-size: 4.6rem; } .kap .rad2 { font-size: 1.5rem; } .kap p { font-size: 1.0625rem; } .kap .knapp { min-height: 46px; margin-top: 2px; } }
+@media (max-height: 500px) and (min-aspect-ratio: 9/10) { .skugga { background: radial-gradient(75% 90% at 0 100%, #080708f2, #080708b8 50%, #08070800), linear-gradient(#080708e6, #080708cc 90px, #08070800 170px); } .kap { bottom: 18px; gap: 8px; width: 40vw; } .kap h2 { font-size: 2.1rem; } .kap h1.namn { font-size: 6rem; } .kap .rad2 { font-size: 1.5rem; } .kap p { font-size: 1.0625rem; } .kap .knapp { min-height: 46px; margin-top: 2px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .film { height: 400vh; } @view-transition { navigation: none; } }
 @media (scripting: none) { .film { height: auto; } .scen { position: relative; } .menyknapp { display: none; } .hem .topp { position: static; background: var(--ek); } .topp .rad { flex-wrap: wrap; padding-bottom: 14px; } nav { display: flex; position: static; flex-flow: row wrap; gap: 0 22px; background: none; color: inherit; border: 0; padding: 0; } nav a { font-size: 1.1875rem; font-weight: 400; } .kap { top: clamp(30px, 5svh, 60px); } }
