@@ -1,87 +1,62 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Om oss — Restaurang Solkällan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<title>Om oss – Solkällan</title>
+<meta name="description" content="Solkällan ligger i ett gammalt bageri. Läs om köket och kökschefen Elin Bergström.">
+<meta property="og:title" content="Om oss – Solkällan">
+<meta property="og:description" content="Solkällan ligger i ett gammalt bageri. Läs om köket och kökschefen Elin Bergström.">
+<meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f3f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="typsnitt/tangerine-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="typsnitt/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></p>
-<header class="nav">
-  <a href="index.html" class="logo">Solkällan</a>
-  <nav class="nav-links">
-    <a href="index.html">Hem</a>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<header class="topp">
+  <p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a>.</p>
+  <div class="rad">
+    <a class="namn" href="index.html">Solkällan</a>
+    <button class="menyknapp" aria-expanded="false" aria-controls="nav">Meny</button>
+    <nav id="nav" aria-label="Huvudmeny">
     <a href="meny.html">Meny</a>
-    <a href="om.html" class="active">Om oss</a>
-    <a href="galleri.html">Galleri</a>
+    <a href="om.html" aria-current=page>Om oss</a>
     <a href="kontakt.html">Kontakt</a>
-    <a href="boka.html" class="btn-cta">Boka bord</a>
-  </nav>
-  <button class="hamburger" aria-label="Meny"><span></span><span></span><span></span></button>
+    <a class="boka" href="boka.html">Boka bord</a>
+    </nav>
+  </div>
 </header>
-<nav class="mobile-menu">
-  <a href="index.html">Hem</a>
-  <a href="meny.html">Meny</a>
-  <a href="om.html" class="active">Om oss</a>
-  <a href="galleri.html">Galleri</a>
-  <a href="kontakt.html">Kontakt</a>
-  <a href="boka.html" class="cta">Boka bord →</a>
-</nav>
-
-<section class="page-header with-image">
-  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80" alt="Restauranginterior">
-  <div class="overlay"></div>
-  <div class="header-inner">
-    <p class="eyebrow">Vår historia</p>
-    <h1>Om Solkällan</h1>
+<main id="innehall">
+<div class="sida om">
+  <h1>Kvällsljuset i det gamla bageriet gav oss namnet</h1>
+  <div class="text">
+    <p>Solkällan öppnade 2019 i ett gammalt bageri på Demogatan. Det stora fönstret mot väster finns kvar, och på sommaren går solen ner över borden medan du äter.</p>
+    <p>Grönsakerna kommer från odlare utanför Uppsala, fisken från västkusten och köttet från gårdar inom en dagsresa.</p>
   </div>
-</section>
-
-<section class="about-section">
-  <div class="fade-in">
-    <h2>Vår historia</h2>
-    <p>Solkällan öppnade sina dörrar 2019 i ett gammalt bageri på Södermalm, ett stenkast från Mariatorget. Det ursprungliga skyltfönstret finns kvar — därav namnet, en hyllning till morgonljuset som fortfarande forsar in över det råa träbordet varje dag.</p>
-    <p>Vad som började som en liten vinbar med enklare smårätter växte snabbt till en fullskalig bistro, men känslan är densamma: en avslappnad plats där maten lagas med samma omsorg som ett bra glas vin väljs.</p>
+  <blockquote>
+    <p>”Jag vill att varje tallrik ska kännas som en årstid. Inget onödigt, bara det som är bäst just nu.”</p>
+    <footer>Elin Bergström, kökschef</footer>
+  </blockquote>
+  <div class="text">
+    <p>Elin har arbetat i kök från Skåne till Bryssel. Köket är öppet mot matsalen, och den som väljer ett bord vid köket ser allt som händer.</p>
+    <p>Vinlistan är kort. Vår sommelier väljer små producenter och viner som följer maten.</p>
+    <p><a class="lank" href="boka.html">Boka bord</a></p>
   </div>
-  <div class="about-img fade-in">
-    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=80" alt="Restauranginteriör">
-  </div>
-</section>
-
-<section class="about-section tight">
-  <div class="about-img fade-in" style="order:1">
-    <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=1200&q=80" alt="Tallrik lagad i köket">
-  </div>
-  <div class="fade-in" style="order:2">
-    <h2>Kökschefens filosofi</h2>
-    <p class="quote">"Jag vill att varje tallrik ska kännas som en årstid — inget onödigt, bara det som är bäst just nu."</p>
-    <p class="quote-by">— Elin Bergström, kökschef</p>
-    <p>Elin har jobbat i kök från Skåne till Bryssel innan hon landade i Stockholm. På Solkällan handlar allt om närhet — grönsaker från odlare utanför Uppsala, fisk från västkusten och kött från gårdar inom en dagsresa. Menyn skrivs om nästan varje vecka, styrd av vad som faktiskt finns att få.</p>
-  </div>
-</section>
-
-<section class="wine-banner fade-in">
-  <h2>Naturviner, en självklarhet</h2>
-  <p>Vinlistan är byggd med samma logik som menyn: små producenter, minimal insats i källaren och viner som vågar smaka något. Vår sommelier väljer varje flaska för att komplettera — inte överrösta — maten på tallriken.</p>
-</section>
-
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-col"><p class="footer-brand">Solkällan</p><p>En modern bistro i Stockholm med fokus på säsongsbetonad mat och naturviner.</p></div>
-    <div class="footer-col"><p class="heading">Öppettider</p><p>Tis–Tor 17–22<br>Fre–Lör 12–23<br>Sön 12–20<br>Mån Stängt</p></div>
-    <div class="footer-col"><p class="heading">Kontakt</p><p>Demogatan 42<br>123 45 Stockholm<br>08-465 004 30<br>hej@solkallan.example</p></div>
-    <div class="footer-col"><p class="heading">Följ oss</p><div class="social-links"><a href="#">Instagram</a><a href="#">Facebook</a></div></div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Restaurang Solkällan</span>
-    <span>Byggd av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
-  </div>
+</div>
+</main>
+<footer>
+  <p class="namn">Solkällan</p>
+  <p>Demogatan 42, 123 45 Stockholm</p>
+  <p><a href="tel:+46846500430">08-465 004 30</a></p>
+  <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
+  <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
-
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

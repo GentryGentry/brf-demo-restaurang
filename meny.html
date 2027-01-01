@@ -1,93 +1,99 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meny — Restaurang Solkällan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<title>Meny – Solkällan</title>
+<meta name="description" content="Solkällans meny med åtta serveringar, vinpaket och alkoholfritt paket.">
+<meta property="og:title" content="Meny – Solkällan">
+<meta property="og:description" content="Solkällans meny med åtta serveringar, vinpaket och alkoholfritt paket.">
+<meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f3f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="typsnitt/tangerine-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="typsnitt/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></p>
-<header class="nav">
-  <a href="index.html" class="logo">Solkällan</a>
-  <nav class="nav-links">
-    <a href="index.html">Hem</a>
-    <a href="meny.html" class="active">Meny</a>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<header class="topp">
+  <p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a>.</p>
+  <div class="rad">
+    <a class="namn" href="index.html">Solkällan</a>
+    <button class="menyknapp" aria-expanded="false" aria-controls="nav">Meny</button>
+    <nav id="nav" aria-label="Huvudmeny">
+    <a href="meny.html" aria-current=page>Meny</a>
     <a href="om.html">Om oss</a>
-    <a href="galleri.html">Galleri</a>
     <a href="kontakt.html">Kontakt</a>
-    <a href="boka.html" class="btn-cta">Boka bord</a>
-  </nav>
-  <button class="hamburger" aria-label="Meny"><span></span><span></span><span></span></button>
+    <a class="boka" href="boka.html">Boka bord</a>
+    </nav>
+  </div>
 </header>
-<nav class="mobile-menu">
-  <a href="index.html">Hem</a>
-  <a href="meny.html" class="active">Meny</a>
-  <a href="om.html">Om oss</a>
-  <a href="galleri.html">Galleri</a>
-  <a href="kontakt.html">Kontakt</a>
-  <a href="boka.html" class="cta">Boka bord →</a>
-</nav>
-
-<section class="page-header">
-  <p class="eyebrow">Vår meny</p>
-  <h1>Meny</h1>
-  <p>Säsongsbetonad mat från Stockholm och svenska gårdar. Menyn ändras löpande.</p>
-</section>
-
-<section class="menu-section">
-  <div class="menu-category fade-in">
-    <h2>Förrätter</h2>
-    <div class="menu-row"><div class="item-name"><p class="name">Toast Skagen</p><p class="desc">Löjrom, syrad grädde, rödlök, dill</p></div><span class="price">145 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Getostsallad</p><p class="desc">Rostade valnötter, honung, sherryvinägrette</p></div><span class="price">135 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Räksallad</p><p class="desc">Handskalade räkor, dill, citron, rostat bröd</p></div><span class="price">155 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Rimmad lax</p><p class="desc">Pepparrotscreme, brynt smör, potatiskrutong</p></div><span class="price">148 kr</span></div>
+<main id="innehall">
+<div class="sida mitt">
+  <h1>Kvällens meny</h1>
+  <div class="arstider" role="group" aria-label="Välj årstid">
+    <button type="button" data-valj="vinter" aria-pressed="true">Vinter</button><button type="button" data-valj="var" aria-pressed="false">Vår</button><button type="button" data-valj="sommar" aria-pressed="false">Sommar</button><button type="button" data-valj="host" aria-pressed="false">Höst</button>
   </div>
-
-  <div class="menu-category fade-in" style="animation-delay:100ms">
-    <h2>Huvudrätter</h2>
-    <div class="menu-row"><div class="item-name"><p class="name">Oxfilé</p><p class="desc">Rödvinssås, potatispuré, rostad lök</p></div><span class="price">335 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Halstrad torsk</p><p class="desc">Brynt smör, rotfrukter, skaldjursbisque</p></div><span class="price">285 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Kalvschnitzel</p><p class="desc">Lingonsylt, stekt potatis, brynt smör</p></div><span class="price">265 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Vegetarisk risotto</p><p class="desc">Kantareller, parmesan, salvia</p></div><span class="price">235 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Anka</p><p class="desc">Rostad rotselleri, portvinsjus, palsternacka</p></div><span class="price">315 kr</span></div>
-  </div>
-
-  <div class="menu-category fade-in" style="animation-delay:200ms">
-    <h2>Desserter</h2>
-    <div class="menu-row"><div class="item-name"><p class="name">Kladdkaka</p><p class="desc">Vaniljglass, hallonpuré</p></div><span class="price">95 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Chokladmousse</p><p class="desc">Havtorn, vit choklad</p></div><span class="price">105 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Äppelpaj</p><p class="desc">Kanelvispgrädde, kola</p></div><span class="price">90 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Ostbricka</p><p class="desc">Utvalda svenska ostar, marmelad, kex</p></div><span class="price">135 kr</span></div>
-  </div>
-
-  <div class="menu-category fade-in" style="animation-delay:300ms">
-    <h2>Drycker</h2>
-    <div class="menu-row"><div class="item-name"><p class="name">Husets vin, rött eller vitt</p><p class="desc">Glas</p></div><span class="price">115 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Naturvin, orange</p><p class="desc">Glas, ekologiskt</p></div><span class="price">135 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Champagne</p><p class="desc">Glas</p></div><span class="price">155 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Hantverksöl</p><p class="desc">Lokalt bryggt, Stockholm</p></div><span class="price">89 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Kaffe / Espresso</p></div><span class="price">45 kr</span></div>
-    <div class="menu-row"><div class="item-name"><p class="name">Alkoholfritt</p><p class="desc">Lättöl eller must</p></div><span class="price">55 kr</span></div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-col"><p class="footer-brand">Solkällan</p><p>En modern bistro i Stockholm med fokus på säsongsbetonad mat och naturviner.</p></div>
-    <div class="footer-col"><p class="heading">Öppettider</p><p>Tis–Tor 17–22<br>Fre–Lör 12–23<br>Sön 12–20<br>Mån Stängt</p></div>
-    <div class="footer-col"><p class="heading">Kontakt</p><p>Demogatan 42<br>123 45 Stockholm<br>08-465 004 30<br>hej@solkallan.example</p></div>
-    <div class="footer-col"><p class="heading">Följ oss</p><div class="social-links"><a href="#">Instagram</a><a href="#">Facebook</a></div></div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Restaurang Solkällan</span>
-    <span>Byggd av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
-  </div>
+  <ol class="ratter" id="arstid-vinter" data-arstid="vinter">
+    <li><h2>Löjrom</h2><p>Syrad grädde, gräslök</p></li>
+    <li><h2>Jordärtskocka</h2><p>Kastanj och ett halvt dygns buljong</p></li>
+    <li><h2>Pilgrimsmussla</h2><p>Brynt smör, örtolja</p></li>
+    <li><h2>Torsk</h2><p>Pepparrot, äggula, brynt skum</p></li>
+    <li><h2>Betor</h2><p>Bakade i salt, syrad grädde</p></li>
+    <li><h2>Hjort</h2><p>Svartrot och enbär</p></li>
+    <li><h2>Blodapelsin</h2><p>Kardemumma</p></li>
+    <li><h2>Solen</h2><p>Havtorn, vit choklad, rostat smul</p></li>
+  </ol>
+  <ol class="ratter" id="arstid-var" data-arstid="var" hidden>
+    <li><h2>Löjrom</h2><p>Syrad grädde, gräslök</p></li>
+    <li><h2>Vit sparris</h2><p>Äggula och körvel</p></li>
+    <li><h2>Pilgrimsmussla</h2><p>Brynt smör, örtolja</p></li>
+    <li><h2>Röding</h2><p>Ramslök och nypotatis</p></li>
+    <li><h2>Betor</h2><p>Bakade i salt, syrad grädde</p></li>
+    <li><h2>Lamm</h2><p>Ärtor och mynta</p></li>
+    <li><h2>Rabarber</h2><p>Mandel</p></li>
+    <li><h2>Solen</h2><p>Havtorn, vit choklad, rostat smul</p></li>
+  </ol>
+  <ol class="ratter" id="arstid-sommar" data-arstid="sommar" hidden>
+    <li><h2>Löjrom</h2><p>Syrad grädde, gräslök</p></li>
+    <li><h2>Tomat</h2><p>Kallt tomatvatten och basilika</p></li>
+    <li><h2>Pilgrimsmussla</h2><p>Brynt smör, örtolja</p></li>
+    <li><h2>Havskräfta</h2><p>Fänkål och dillblom</p></li>
+    <li><h2>Betor</h2><p>Bakade i salt, syrad grädde</p></li>
+    <li><h2>Kalv</h2><p>Kantareller och färsk lök</p></li>
+    <li><h2>Jordgubbar</h2><p>Fläder</p></li>
+    <li><h2>Solen</h2><p>Havtorn, vit choklad, rostat smul</p></li>
+  </ol>
+  <ol class="ratter" id="arstid-host" data-arstid="host" hidden>
+    <li><h2>Löjrom</h2><p>Syrad grädde, gräslök</p></li>
+    <li><h2>Karljohan</h2><p>Hasselnöt och persilja</p></li>
+    <li><h2>Pilgrimsmussla</h2><p>Brynt smör, örtolja</p></li>
+    <li><h2>Piggvar</h2><p>Musselsmör och purjo</p></li>
+    <li><h2>Betor</h2><p>Bakade i salt, syrad grädde</p></li>
+    <li><h2>Anka</h2><p>Plommon och rostad selleri</p></li>
+    <li><h2>Päron</h2><p>Lagerblad</p></li>
+    <li><h2>Solen</h2><p>Havtorn, vit choklad, rostat smul</p></li>
+  </ol>
+  <dl class="pris">
+    <div><dt>Meny, åtta serveringar</dt><dd>3 900 kr</dd></div>
+    <div><dt>Vinpaket</dt><dd>2 900 kr</dd></div>
+    <div><dt>Alkoholfritt paket</dt><dd>1 600 kr</dd></div>
+  </dl>
+  <p class="not">Vi lagar gärna utan kött, fisk, gluten eller laktos. Skriv det för varje gäst när du bokar.</p>
+  <p><a class="knapp mork" href="boka.html">Boka bord</a></p>
+</div>
+</main>
+<footer>
+  <p class="namn">Solkällan</p>
+  <p>Demogatan 42, 123 45 Stockholm</p>
+  <p><a href="tel:+46846500430">08-465 004 30</a></p>
+  <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
+  <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
-
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

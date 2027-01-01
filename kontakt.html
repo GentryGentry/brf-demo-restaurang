@@ -1,104 +1,65 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kontakt — Restaurang Solkällan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<title>Kontakt – Solkällan</title>
+<meta name="description" content="Adress, telefon och öppettider till Solkällan på Demogatan 42 i Stockholm.">
+<meta property="og:title" content="Kontakt – Solkällan">
+<meta property="og:description" content="Adress, telefon och öppettider till Solkällan på Demogatan 42 i Stockholm.">
+<meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f3f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="typsnitt/tangerine-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="typsnitt/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a></p>
-<header class="nav">
-  <a href="index.html" class="logo">Solkällan</a>
-  <nav class="nav-links">
-    <a href="index.html">Hem</a>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<header class="topp">
+  <p class="demo-rad">Exempelwebbplats med en påhittad restaurang. <a href="https://danielssongentry.se">Byggd av Danielsson &amp; Gentry</a>.</p>
+  <div class="rad">
+    <a class="namn" href="index.html">Solkällan</a>
+    <button class="menyknapp" aria-expanded="false" aria-controls="nav">Meny</button>
+    <nav id="nav" aria-label="Huvudmeny">
     <a href="meny.html">Meny</a>
     <a href="om.html">Om oss</a>
-    <a href="galleri.html">Galleri</a>
-    <a href="kontakt.html" class="active">Kontakt</a>
-    <a href="boka.html" class="btn-cta">Boka bord</a>
-  </nav>
-  <button class="hamburger" aria-label="Meny"><span></span><span></span><span></span></button>
+    <a href="kontakt.html" aria-current=page>Kontakt</a>
+    <a class="boka" href="boka.html">Boka bord</a>
+    </nav>
+  </div>
 </header>
-<nav class="mobile-menu">
-  <a href="index.html">Hem</a>
-  <a href="meny.html">Meny</a>
-  <a href="om.html">Om oss</a>
-  <a href="galleri.html">Galleri</a>
-  <a href="kontakt.html" class="active">Kontakt</a>
-  <a href="boka.html" class="cta">Boka bord →</a>
-</nav>
-
-<section class="page-header">
-  <p class="eyebrow">Hitta hit</p>
-  <h1>Kontakt</h1>
-</section>
-
-<section class="contact-grid">
-  <div class="contact-info fade-in">
-    <p class="heading">Adress</p>
-    <p class="value">Demogatan 42<br>123 45 Stockholm</p>
-    <p class="heading">Telefon &amp; e-post</p>
-    <p class="value">08-465 004 30<br>hej@solkallan.example</p>
-    <p class="heading">Öppettider</p>
-    <p class="value hours">Tisdag–Torsdag: 17.00–22.00<br>Fredag–Lördag: 12.00–23.00<br>Söndag: 12.00–20.00<br>Måndag: Stängt</p>
-    <p class="heading">Följ oss</p>
-    <div class="social-links"><a href="#">Instagram</a><a href="#">Facebook</a></div>
+<main id="innehall">
+<div class="sida delad">
+  <div>
+    <h1>Kontakt</h1>
+    <dl class="uppgifter">
+      <div><dt>Adress</dt><dd>Demogatan 42<br>123 45 Stockholm</dd></div>
+      <div><dt>Telefon</dt><dd><a href="tel:+46846500430">08-465 004 30</a></dd></div>
+      <div><dt>E-post</dt><dd><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></dd></div>
+      <div><dt>Öppet</dt><dd>Tisdag till lördag, från 18.00<br>Söndag och måndag stängt</dd></div>
+    </dl>
   </div>
-
-  <div class="map-placeholder fade-in" style="animation-delay:150ms">
-    <div class="map-pin">
-      <div class="dot"></div>
-      <p class="name">Solkällan</p>
-      <p class="addr">Demogatan 42, Stockholm</p>
-    </div>
-  </div>
-</section>
-
-<section class="form-section narrow">
-  <div id="contact-success" class="success-panel hidden">
-    <h3>Tack för din fråga!</h3>
-    <p>Det här är en demo, så inget har skickats.</p>
-    <button id="contact-reset" class="btn-reset">Skicka ett nytt meddelande</button>
-  </div>
-  <div id="contact-form-wrapper">
-    <h2>Har du en fråga?</h2>
-    <form id="contact-form" class="styled-form" novalidate>
-      <div class="field">
-        <label for="contact-name">Namn</label>
-        <input type="text" id="contact-name" placeholder="Ditt namn">
-      </div>
-      <div class="field">
-        <label for="contact-email">E-post</label>
-        <input type="email" id="contact-email" placeholder="namn@exempel.se">
-      </div>
-      <div class="field full">
-        <label for="contact-message">Meddelande</label>
-        <textarea id="contact-message" rows="5" placeholder="Skriv din fråga här..."></textarea>
-      </div>
-      <div class="submit-row">
-        <button type="submit" class="btn-submit">Skicka meddelande</button>
-      </div>
-    </form>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-col"><p class="footer-brand">Solkällan</p><p>En modern bistro i Stockholm med fokus på säsongsbetonad mat och naturviner.</p></div>
-    <div class="footer-col"><p class="heading">Öppettider</p><p>Tis–Tor 17–22<br>Fre–Lör 12–23<br>Sön 12–20<br>Mån Stängt</p></div>
-    <div class="footer-col"><p class="heading">Kontakt</p><p>Demogatan 42<br>123 45 Stockholm<br>08-465 004 30<br>hej@solkallan.example</p></div>
-    <div class="footer-col"><p class="heading">Följ oss</p><div class="social-links"><a href="#">Instagram</a><a href="#">Facebook</a></div></div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Restaurang Solkällan</span>
-    <span>Byggd av <a href="https://danielssongentry.se" target="_blank" rel="noopener">Danielsson &amp; Gentry</a></span>
-  </div>
+  <form id="fraga" novalidate>
+    <h2>Skriv till oss</h2>
+    <div class="falt"><label for="namn">Namn</label><input id="namn" name="namn" type="text" autocomplete="name" aria-describedby="namn-fel"><p class="fel" id="namn-fel"></p></div>
+    <div class="falt"><label for="epost">E-post</label><input id="epost" name="epost" type="email" autocomplete="email" aria-describedby="epost-fel"><p class="fel" id="epost-fel"></p></div>
+    <div class="falt"><label for="text">Meddelande</label><textarea id="text" name="text" rows="5" aria-describedby="text-fel"></textarea><p class="fel" id="text-fel"></p></div>
+    <button class="knapp mork" type="submit">Skicka</button>
+    <p class="klart" role="status" hidden>Formuläret är rätt ifyllt. Det här är en demo, så inget har skickats.</p>
+  </form>
+</div>
+</main>
+<footer>
+  <p class="namn">Solkällan</p>
+  <p>Demogatan 42, 123 45 Stockholm</p>
+  <p><a href="tel:+46846500430">08-465 004 30</a></p>
+  <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
+  <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
-
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>
