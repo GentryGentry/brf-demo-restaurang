@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f3f0">
+<meta name="theme-color" content="#0d0c0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="typsnitt/tangerine-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,28 +27,31 @@
     <nav id="nav" aria-label="Huvudmeny">
     <a href="meny.html">Meny</a>
     <a href="om.html">Om oss</a>
-    <a href="kontakt.html" aria-current=page>Kontakt</a>
+    <a href="kontakt.html" aria-current="page">Kontakt</a>
     <a class="boka" href="boka.html">Boka bord</a>
     </nav>
   </div>
 </header>
 <main id="innehall">
-<div class="sida delad">
-  <div>
+<div class="ljus bakgrund" data-fast data-x=".68"></div>
+<div class="intro">
+  <div class="intro-text">
     <h1>Kontakt</h1>
-    <dl class="uppgifter">
+  </div>
+</div>
+<div class="delad">
+  <dl class="uppgifter">
       <div><dt>Adress</dt><dd>Demogatan 42<br>123 45 Stockholm</dd></div>
       <div><dt>Telefon</dt><dd><a href="tel:+46846500430">08-465 004 30</a></dd></div>
       <div><dt>E-post</dt><dd><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></dd></div>
       <div><dt>Öppet</dt><dd>Tisdag till lördag, från 18.00<br>Söndag och måndag stängt</dd></div>
     </dl>
-  </div>
   <form id="fraga" novalidate>
     <h2>Skriv till oss</h2>
     <div class="falt"><label for="namn">Namn</label><input id="namn" name="namn" type="text" autocomplete="name" aria-describedby="namn-fel"><p class="fel" id="namn-fel"></p></div>
     <div class="falt"><label for="epost">E-post</label><input id="epost" name="epost" type="email" autocomplete="email" aria-describedby="epost-fel"><p class="fel" id="epost-fel"></p></div>
     <div class="falt"><label for="text">Meddelande</label><textarea id="text" name="text" rows="5" aria-describedby="text-fel"></textarea><p class="fel" id="text-fel"></p></div>
-    <button class="knapp mork" type="submit">Skicka</button>
+    <button class="knapp" type="submit">Skicka</button>
     <p class="klart" role="status" hidden>Formuläret är rätt ifyllt. Det här är en demo, så inget har skickats.</p>
   </form>
 </div>
@@ -60,6 +63,7 @@
   <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
   <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
+<script src="ljus.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

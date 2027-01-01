@@ -64,34 +64,38 @@
   </div>
 </section>
 
-<section class="ord">
-  <p id="solrad">På sommaren går solen ner medan du äter. På vintern är ljusen redan tända när du kommer.</p>
+<section class="ratter-stora" aria-label="Menyn just nu">
+  <div class="sida-vid">
+    <p class="ingress" id="arstidsrad">Åtta serveringar. Fyra är alltid med, fyra byts med årstiden.</p>
+    <p><a class="lank" href="meny.html">Läs hela menyn</a></p>
+  </div>
+  <div class="lista">
+    <ol data-arstid="vinter" aria-label="Vinter"><li>Löjrom</li><li>Jordärtskocka</li><li>Pilgrimsmussla</li><li>Torsk</li><li>Betor</li><li>Hjort</li><li>Blodapelsin</li><li>Solen</li></ol>
+    <ol data-arstid="var" hidden aria-label="Vår"><li>Löjrom</li><li>Vit sparris</li><li>Pilgrimsmussla</li><li>Röding</li><li>Betor</li><li>Lamm</li><li>Rabarber</li><li>Solen</li></ol>
+    <ol data-arstid="sommar" hidden aria-label="Sommar"><li>Löjrom</li><li>Tomat</li><li>Pilgrimsmussla</li><li>Havskräfta</li><li>Betor</li><li>Kalv</li><li>Jordgubbar</li><li>Solen</li></ol>
+    <ol data-arstid="host" hidden aria-label="Höst"><li>Löjrom</li><li>Karljohan</li><li>Pilgrimsmussla</li><li>Piggvar</li><li>Betor</li><li>Anka</li><li>Päron</li><li>Solen</li></ol>
+  </div>
 </section>
 
-<section class="kortet" aria-label="Menyn just nu">
-  <div data-arstid="vinter">
-    <h2>Vinter</h2>
-    <ol><li>Löjrom</li><li>Jordärtskocka</li><li>Pilgrimsmussla</li><li>Torsk</li><li>Betor</li><li>Hjort</li><li>Blodapelsin</li><li>Solen</li></ol>
+<section class="aret" aria-labelledby="aret-h">
+  <div class="ljus" data-x=".62"></div>
+  <div class="aret-text">
+    <h2 id="aret-h">Ljuset följer året</h2>
+    <p id="aret-rad">På sommaren går solen ner medan du äter. På vintern är ljusen redan tända när du kommer.</p>
   </div>
-  <div data-arstid="var" hidden>
-    <h2>Vår</h2>
-    <ol><li>Löjrom</li><li>Vit sparris</li><li>Pilgrimsmussla</li><li>Röding</li><li>Betor</li><li>Lamm</li><li>Rabarber</li><li>Solen</li></ol>
+  <div class="reglage" hidden>
+    <label for="dag">Dra genom året</label>
+    <input id="dag" type="range" min="1" max="365" step="1">
+    <div class="manadsrad" aria-hidden="true"><span>jan</span><span>feb</span><span>mars</span><span>apr</span><span>maj</span><span>juni</span><span>juli</span><span>aug</span><span>sep</span><span>okt</span><span>nov</span><span>dec</span></div>
   </div>
-  <div data-arstid="sommar" hidden>
-    <h2>Sommar</h2>
-    <ol><li>Löjrom</li><li>Tomat</li><li>Pilgrimsmussla</li><li>Havskräfta</li><li>Betor</li><li>Kalv</li><li>Jordgubbar</li><li>Solen</li></ol>
-  </div>
-  <div data-arstid="host" hidden>
-    <h2>Höst</h2>
-    <ol><li>Löjrom</li><li>Karljohan</li><li>Pilgrimsmussla</li><li>Piggvar</li><li>Betor</li><li>Anka</li><li>Päron</li><li>Solen</li></ol>
-  </div>
-  <p><a class="lank" href="meny.html">Läs menyn</a></p>
 </section>
 
 <section class="slapp">
   <h2 id="slapprad">Nya bord släpps den första varje månad klockan 10</h2>
-  <p>Menyn kostar 3 900 kronor. Vi har öppet tisdag till lördag.</p>
-  <p><a class="knapp mork" href="boka.html">Boka bord</a></p>
+  <div>
+    <p>Menyn kostar 3 900 kronor. Vi har öppet tisdag till lördag, från 18.00.</p>
+    <a class="knapp" href="boka.html">Boka bord</a>
+  </div>
 </section>
 </main>
 <footer>
@@ -101,6 +105,7 @@
   <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
   <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
+<script src="ljus.js" defer></script>
 <script src="script.js" defer></script>
 <script src="film/data.js" defer></script>
 <script src="skrollfilm.js" defer></script>

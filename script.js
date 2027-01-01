@@ -5,12 +5,12 @@
   const satt = (oppen) => { document.body.classList.toggle('oppen', oppen); knapp.setAttribute('aria-expanded', oppen); knapp.textContent = oppen ? 'Stäng' : 'Meny'; };
   knapp.addEventListener('click', () => satt(!document.body.classList.contains('oppen')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('oppen')) { satt(false); knapp.focus(); } });
-  if (film) { const f = () => topp.classList.toggle('fast', film.getBoundingClientRect().bottom < innerHeight - 24); addEventListener('scroll', f, { passive: true }); f(); }
-  else { const f = () => { topp.style.top = `-${$('.demo-rad').offsetHeight}px`; }; addEventListener('resize', f, { passive: true }); f(); document.fonts?.ready.then(f); }
+  { const f = () => topp.classList.toggle('fast', film ? film.getBoundingClientRect().bottom < innerHeight - 24 : scrollY > 24); addEventListener('scroll', f, { passive: true }); f(); }
 
   // Årstider på menyn. Sidan öppnar med den årstid som är nu.
+  const LJUS = window.LJUS, ARSLJUS = { vinter: { sol: 0, ljus: 1 }, var: { sol: 0.5, ljus: 0.3 }, sommar: { sol: 1, ljus: 0 }, host: { sol: 0.24, ljus: 0.65 } };
   const val = $$('[data-valj]');
-  const visa = (k) => { val.forEach((b) => b.setAttribute('aria-pressed', b.dataset.valj === k)); $$('[data-arstid]').forEach((l) => { l.hidden = l.dataset.arstid !== k; }); };
+  const visa = (k) => { val.forEach((b) => b.setAttribute('aria-pressed', b.dataset.valj === k)); $$('[data-arstid]').forEach((l) => { l.hidden = l.dataset.arstid !== k; }); if (val.length) LJUS?.satt(ARSLJUS[k]); dispatchEvent(new Event('scroll')); };
   if ($('[data-arstid]')) { val.forEach((b) => b.addEventListener('click', () => visa(b.dataset.valj))); visa(['vinter', 'vinter', 'var', 'var', 'var', 'sommar', 'sommar', 'sommar', 'host', 'host', 'host', 'vinter'][new Date().getMonth()]); }
 
   // Fält
@@ -31,6 +31,9 @@
   const f = (o) => new Intl.DateTimeFormat('sv-SE', o), lang = f({ weekday: 'long', day: 'numeric', month: 'long' }), manad = f({ month: 'long' });
   const stor = (s) => s[0].toUpperCase() + s.slice(1), kr = (n) => `${n.toLocaleString('sv-SE')} kr`;
   // Solnedgång i Stockholm, på minuten när (solens deklination och tidsekvation)
+  const klocka = (t) => +t.slice(0, 2) + t.slice(3) / 60;
+  // Solnedgångens klockslag till ljus på sidan: före 17 är det natt när man äter, efter 21.30 full sol
+  const ljusFor = (d) => { const s = Math.min(1, Math.max(0, (klocka(solNer(d)) - 17) / 4.5)); return { sol: s, ljus: 1 - Math.min(1, s * 1.5) }; };
   function solNer(d) {
     const r = Math.PI / 180, lat = 59.33, lon = 18.07, J = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 2440587.5 - 2451545 + 0.0008 + 0.5 - lon / 360;
     const M = (357.5291 + 0.98560028 * J) % 360, C = 1.9148 * Math.sin(M * r) + 0.02 * Math.sin(2 * M * r) + 0.0003 * Math.sin(3 * M * r), l = (M + C + 282.9372) % 360;
@@ -41,7 +44,25 @@
   // Bord släpps den första varje månad klockan 10: då öppnar nästa månad
   const slappt = nu.getDate() > 1 || nu.getHours() >= 10 ? 1 : 0, forsta = (n) => new Date(nu.getFullYear(), nu.getMonth() + n, 1);
   const last = forsta(slappt + 1), slapps = forsta(slappt), slappText = `${stor(manad.format(last))} släpps ${lang.format(slapps)} klockan 10`;
-  if ($('#solrad')) { const t = solNer(nu); $('#solrad').textContent = `I dag går solen ner klockan ${t}. ${t < '18.00' ? 'Ljusen är redan tända när du kommer.' : t < '19.30' ? 'Kom till klockan 18, så ser du den försvinna.' : 'Du hinner se den försvinna medan du äter.'}`; }
+  // Startsidan: dra genom året så ändras ljuset och raden
+  const reglage = $('#dag');
+  if (reglage) {
+    const ar = nu.getFullYear(), datum = f({ day: 'numeric', month: 'long' }), dagNr = (d) => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(ar, 0, 0)) / 864e5);
+    const TAL = ['', 'första serveringen', 'två första serveringarna', 'tre första serveringarna', 'fyra första serveringarna', 'fem första serveringarna', 'sex första serveringarna', 'sju första serveringarna'];
+    const visaDag = () => {
+      const d = new Date(ar, 0, +reglage.value), t = solNer(d), n = Math.min(8, Math.ceil((klocka(t) - 18) / 0.375)); // åtta serveringar på tre timmar
+      const text = `Den ${datum.format(d)} går solen ner ${t}. ${n < 1 ? 'Ljusen är tända när du kommer.' : n < 8 ? `Du äter ${n === 1 ? 'den' : 'de'} ${TAL[n]} i sol.` : 'Du äter hela menyn i sol.'}`;
+      $('#aret-rad').textContent = text; reglage.setAttribute('aria-valuetext', text); reglage.style.setProperty('--v', (reglage.value - 1) / 364); LJUS?.satt(ljusFor(d));
+    };
+    reglage.value = Math.min(365, dagNr(nu)); $('.reglage').hidden = false; reglage.addEventListener('input', visaDag); visaDag();
+  }
+  // Startsidans rätter: den som är mitt på skärmen är tänd
+  const stora = $('.ratter-stora');
+  if (stora && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const tand = () => $$('ol:not([hidden]) li', stora).forEach((li) => { const r = li.getBoundingClientRect(), a = Math.abs(r.top + r.height / 2 - innerHeight * 0.5) / (innerHeight * 0.34); li.style.setProperty('--l', Math.max(0, 1 - a * a).toFixed(3)); });
+    addEventListener('scroll', tand, { passive: true }); addEventListener('resize', tand, { passive: true }); tand();
+  }
+  if (!reglage && !val.length) LJUS?.satt(document.body.contains($('#bokning')) ? ljusFor(nu) : { sol: 0.62, ljus: 0.25 });
   if ($('#slapprad')) $('#slapprad').textContent = slappText;
 
   // Bokning
@@ -79,6 +100,7 @@
   const ko = () => !!vald && fullt(vald);
   function rita() {
     const g = +las('gaster'); $('.klart', bok).hidden = true;
+    if (vald) LJUS?.satt(ljusFor(vald));
     $('#k-dag').textContent = vald ? stor(lang.format(vald)) : 'Välj en kväll';
     $('#k-rad').textContent = `${g} ${g > 1 ? 'gäster' : 'gäst'}, klockan ${las('tid')}, ${las('plats').toLowerCase()}`;
     $('#k-sol').textContent = vald ? `Solen går ner ${solNer(vald)}` : '';

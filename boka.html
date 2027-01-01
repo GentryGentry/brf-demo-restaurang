@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://demo3.danielssongentry.se/bilder/start-l.jpg">
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f3f0">
+<meta name="theme-color" content="#0d0c0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="typsnitt/tangerine-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="typsnitt/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,11 +28,12 @@
     <a href="meny.html">Meny</a>
     <a href="om.html">Om oss</a>
     <a href="kontakt.html">Kontakt</a>
-    <a class="boka" href="boka.html" aria-current=page>Boka bord</a>
+    <a class="boka" href="boka.html" aria-current="page">Boka bord</a>
     </nav>
   </div>
 </header>
 <main id="innehall">
+<div class="ljus bakgrund" data-fast data-x=".74" data-styrka=".55"></div>
 <form class="sida bokning" id="bokning" novalidate>
   <h1>Boka bord</h1>
   <noscript><p>Bokningen kräver JavaScript. Ring oss på 08-465 004 30.</p></noscript>
@@ -61,7 +62,7 @@
     <div role="status"><h2 id="k-dag">Välj en kväll</h2><p id="k-rad"></p><p id="k-sol"></p></div>
     <dl><div><dt id="k-hp">Handpenning</dt><dd id="k-sum"></dd></div></dl>
     <p class="tips" id="k-villkor"></p>
-    <button class="knapp mork" type="submit">Boka</button>
+    <button class="knapp" type="submit">Boka</button>
     <p class="klart" role="status" tabindex="-1" hidden></p>
   </aside>
 </form>
@@ -73,6 +74,7 @@
   <p><a href="mailto:hej@solkallan.example">hej@solkallan.example</a></p>
   <p class="sist">Tisdag till lördag från 18.00</p>
 </footer>
+<script src="ljus.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>
